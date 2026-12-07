@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pure CSS Liquid Glass — Optical UI Kit</title>
+  <title>Liquid Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --glass-clarity: 1px;
-      --glass-saturate: 195%;
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.84);
-      --spring-bounce: cubic-bezier(0.22, 1.32, 0.36, 1);
-      --spring-fluid: cubic-bezier(0.2, 1.18, 0.32, 1);
+      --spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --spring-soft: cubic-bezier(0.2, 1.18, 0.32, 1);
     }
 
     * {
@@ -21,1835 +20,1840 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-      color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 84px 16px 124px;
-      overflow-x: hidden;
-      background: #06040a;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: #090b10;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
     }
 
-    /* ==========================================================================
-       BACKDROPS: UNSPLASH PHOTOGRAPH, SOLAR CORONA & GRID WALLPAPER
-       ========================================================================== */
-    .photo-scene {
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    .icon.sm { width: 15px; height: 15px; stroke-width: 2; }
+
+    .svg-sprite {
+      position: fixed;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ======================================================================
+       1. FULL-SCREEN 7-PHOTO CROSSFADE BACKDROP
+       ====================================================================== */
+    .bg-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
-      pointer-events: none;
-      background-color: #140c1c;
-      background-image:
-        linear-gradient(180deg, rgba(10, 8, 18, 0.18) 0%, rgba(10, 8, 18, 0.36) 100%),
-        url("https://images.unsplash.com/photo-1414609245224-afa02bfb3fda?q=80&w=989&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
       background-size: cover;
       background-position: center center;
-      transition: opacity 0.45s ease;
+      background-color: #0d111a;
+      transition: opacity 0.65s ease;
+      pointer-events: none;
     }
 
-    body:not(.mode-photo) .photo-scene {
-      opacity: 0;
-    }
-
-    .solar-scene {
+    .bg-vignette {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #331204 0%, #0b0610 66%, #030206 100%);
-      opacity: 0;
-      transition: opacity 0.45s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.34) 100%);
     }
 
-    body.mode-solar .solar-scene {
-      opacity: 1;
-    }
-
-    .wallpaper-scene {
+    .optical-test-type {
       position: fixed;
-      inset: 0;
-      z-index: 0;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      text-align: center;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      background-color: #0b1021;
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(255, 94, 126, 0.92) 0%, transparent 45%),
-        radial-gradient(circle at 84% 25%, rgba(56, 189, 248, 0.94) 0%, transparent 46%),
-        radial-gradient(circle at 50% 78%, rgba(168, 85, 247, 0.9) 0%, transparent 52%),
-        radial-gradient(circle at 22% 84%, rgba(250, 204, 21, 0.82) 0%, transparent 42%),
-        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      opacity: 0.88;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
     }
 
-    body.mode-wallpaper .wallpaper-scene {
-      opacity: 1;
+    .optical-test-type .digits {
+      font-size: clamp(24px, 4vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      white-space: nowrap;
     }
 
-    .sun-corona-outer {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 740px;
-      height: 740px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(255, 226, 136, 0.58) 0%,
-        rgba(255, 136, 28, 0.36) 32%,
-        rgba(220, 58, 12, 0.16) 56%,
-        transparent 74%
-      );
-      filter: blur(14px);
+    .optical-test-type .words {
+      margin-top: 6px;
+      font-size: clamp(13px, 1.5vw, 17px);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      opacity: 0.85;
     }
 
-    .sun-rays {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 880px;
-      height: 880px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: repeating-conic-gradient(
-        from 0deg,
-        rgba(255, 206, 108, 0.18) 0deg 6deg,
-        transparent 6deg 18deg
-      );
-      -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
-      mask-image: radial-gradient(circle, #000 18%, transparent 68%);
-      animation: solar-spin 90s linear infinite;
-    }
-
-    @keyframes solar-spin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to   { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-
-    .sun-disk {
-      position: absolute;
-      left: 50%;
-      top: 42%;
-      width: 290px;
-      height: 290px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 36%, #fffef4 0%, #ffe680 28%, #ff9d1c 66%, #e04808 92%, #9a1b04 100%);
-      box-shadow:
-        0 0 48px 16px rgba(255, 210, 100, 0.88),
-        0 0 115px 38px rgba(255, 115, 20, 0.68),
-        0 0 220px 72px rgba(220, 50, 10, 0.4);
-    }
-
-    .sun-disk::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-image:
-        radial-gradient(circle at 32% 48%, rgba(120, 28, 4, 0.65) 0 4px, transparent 7px),
-        radial-gradient(circle at 36% 52%, rgba(95, 20, 2, 0.55) 0 2.5px, transparent 5px),
-        radial-gradient(circle at 64% 38%, rgba(110, 24, 4, 0.6) 0 5px, transparent 9px),
-        radial-gradient(circle at 58% 66%, rgba(130, 32, 6, 0.5) 0 3.5px, transparent 7px);
-      mix-blend-mode: multiply;
-    }
-
-    /* ==========================================================================
-       TRUE OPTICAL LIQUID GLASS (ZERO FAKE WHITE PAINT OR BORDER STICKERS)
-       Uses real 3D Squircle height-map <feSpecularLighting> + converging Snell's
-       Law <feDisplacementMap> + Caustic Photon Concentration on an isolated layer.
-       ========================================================================== */
-    .pure-glass {
-      --refract-filter: url(#lg-card);
+    /* ======================================================================
+       2. TRUE APPLE LIQUID GLASS MATERIAL (SVG SQUIRCLE SDF REFRACTION)
+       ====================================================================== */
+    .lg-surface {
+      --refract-filter: url(#lg-pill);
+      --glass-blur: 0px;
+      --glass-tint: rgba(255, 255, 255, 0.02);
       position: relative;
       isolation: isolate;
-      background: transparent;
-      box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.58);
-      transition: transform 0.42s var(--spring-bounce);
+      background: var(--glass-tint);
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.36);
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.52),
+        0 2px 8px -2px rgba(0, 0, 0, 0.24);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
     }
 
-    /* Isolated Optical Refraction + Caustic Concentration + 3D Specular Layer */
-    .pure-glass::before {
+    .lg-surface::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      backdrop-filter: var(--refract-filter) saturate(122%) brightness(1.06) contrast(1.04);
-      -webkit-backdrop-filter: var(--refract-filter) saturate(122%) brightness(1.06) contrast(1.04);
+      -webkit-backdrop-filter: var(--refract-filter) blur(var(--glass-blur)) saturate(126%) brightness(1.06) contrast(1.04);
+      backdrop-filter: var(--refract-filter) blur(var(--glass-blur)) saturate(126%) brightness(1.06) contrast(1.04);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Foreground typography sits cleanly above the optical layer */
-    .pure-glass > * {
+    .lg-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.54),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .lg-surface > * {
       position: relative;
       z-index: 2;
     }
 
-    /* Exact aspect-ratio optical filter bindings for pills and circular droplets */
-    .glass-pill-optics {
-      --refract-filter: url(#lg-pill);
+    .lg-pill   { --refract-filter: url(#lg-pill); }
+    .lg-bar    { --refract-filter: url(#lg-bar); }
+    .lg-circle { --refract-filter: url(#lg-circle); }
+    .lg-card-m { --refract-filter: url(#lg-card); }
+
+    body[data-material="frosted"] .lg-surface {
+      --glass-blur: 14px;
+      --glass-tint: rgba(255, 255, 255, 0.14);
     }
 
-    .glass-circle-optics {
-      --refract-filter: url(#lg-circle);
+    body[data-material="tinted"] .lg-surface {
+      --glass-blur: 2px;
+      --glass-tint: rgba(10, 132, 255, 0.24);
     }
 
-    /* Free-Floating Draggable Solar Inspection Lens (Spring-Mass-Damper Driven) */
-    .solar-inspector-lens {
-      position: fixed;
-      left: 50%;
-      top: 28%;
-      width: 132px;
-      height: 132px;
-      margin-left: -66px;
-      margin-top: -66px;
-      border-radius: 50%;
-      z-index: 35;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 14px;
-      transition: none;
-      will-change: transform;
-      --refract-filter: url(#lg-lens-free);
-    }
-
-    .solar-inspector-lens:active {
-      cursor: grabbing;
-    }
-
-    .pure-glass.adaptive-dark .section-title,
-    .pure-glass.adaptive-dark .glass-btn,
-    .pure-glass.adaptive-dark .merge-pill-surface,
-    .pure-glass.adaptive-dark .merge-arrow-droplet,
-    .pure-glass.adaptive-dark .slide-confirm-label,
-    .pure-glass.adaptive-dark .slide-confirm-thumb,
-    .pure-glass.adaptive-dark .glass-select-trigger,
-    .pure-glass.adaptive-dark .select-option,
-    .pure-glass.adaptive-dark .dock-tab.active,
-    .pure-glass.adaptive-dark .lens-hint {
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
-    }
-
-    .pure-glass.adaptive-dark .verb-tag {
-      color: #0369a1;
-      background: rgba(3, 105, 161, 0.14);
-      border-color: rgba(3, 105, 161, 0.32);
-    }
-
-    /* Total Internal Reflection (TIR) Crisp Silhouette Rim */
-    .pure-glass::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 1;
-      box-shadow:
-        inset 0 0 0 1px rgba(15, 23, 42, 0.24),
-        inset 0 0 3px 0.5px rgba(0, 0, 0, 0.18);
-    }
-
-    .lens-hint {
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
-      pointer-events: none;
-    }
-
-    /* Pure CSS Jelly Spring Keyframes */
-    @keyframes css-jelly {
-      0%   { transform: scale(1, 1); }
-      22%  { transform: scale(1.12, 0.88); }
-      44%  { transform: scale(0.91, 1.09); }
-      64%  { transform: scale(1.05, 0.95); }
-      82%  { transform: scale(0.985, 1.015); }
-      100% { transform: scale(1, 1); }
-    }
-
-    .jelly-pop {
-      animation: css-jelly 0.54s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* ==========================================================================
-       TOP NAVIGATION TOOLBAR
-       ========================================================================== */
-    .top-toolbar {
+    /* ======================================================================
+       3. MINIMAL FLOATING TOP BAR (BG ARROWS + MATERIAL + RESET)
+       ====================================================================== */
+    .hud-bar {
       position: fixed;
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(560px, calc(100vw - 24px));
-      z-index: 30;
+      z-index: 900;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .toolbar-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-    }
-
-    .icon-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.16s ease, transform 0.35s var(--spring-bounce);
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .icon-btn:active {
-      transform: scale(0.88);
-    }
-
-    .icon-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .mode-pill-btn {
-      appearance: none;
-      border: 0;
-      color: #fff;
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .mode-pill-btn:hover {
-      transform: scale(1.04);
-    }
-
-    .mode-pill-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* ==========================================================================
-       MAIN LAYOUT & SECTION CARDS
-       ========================================================================== */
-    .kit-stack {
-      position: relative;
-      z-index: 10;
-      width: min(560px, 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .glass-section {
-      border-radius: 30px;
-      padding: 22px 24px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .verb-tag {
-      font-family: ui-monospace, "SF Mono", Menlo, monospace;
-      font-size: 0.72rem;
-      color: #7dd3fc;
-      background: rgba(125, 211, 252, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      padding: 2px 9px;
-      border-radius: 999px;
-    }
-
-    /* ==========================================================================
-       1. PRESS (GlassButton) & MERGE (GlassActionButton — Pure CSS Gooey Union)
-       ========================================================================== */
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .glass-btn {
-      appearance: none;
-      border: 0;
-      color: #ffffff;
-      font: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      padding: 0 12px;
+      max-width: calc(100vw - 24px);
     }
 
-    .glass-btn:hover {
-      transform: scale(1.05);
+    .hud-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 0.35s var(--spring);
     }
 
-    .glass-btn:active {
-      transform: scale(0.94);
-    }
+    .hud-circle-btn:hover { transform: scale(1.07); }
+    .hud-circle-btn:active { transform: scale(0.92); }
 
-    .glass-btn.tinted-sky {
-      background: rgba(14, 165, 233, 0.24);
-    }
-
-    /* Pure Optical Merge Container for GlassActionButton */
-    .gooey-merge-wrap {
-      position: relative;
+    .hud-pill {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 12.5px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
-      cursor: pointer;
-      user-select: none;
+      gap: 6px;
+      white-space: nowrap;
+      transition: transform 0.35s var(--spring);
     }
 
-    .merge-pill-surface {
-      position: relative;
-      z-index: 1;
-      height: 42px;
+    .hud-pill:hover { transform: scale(1.03); }
+    .hud-pill:active { transform: scale(0.95); }
+
+    .hud-mat-group {
+      height: 40px;
+      padding: 3px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .hud-mat-btn {
+      border: 0;
+      background: transparent;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .hud-mat-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    /* ======================================================================
+       4. FREE-MOVABLE CANVAS & DRAGGABLE WRAPPER
+       ====================================================================== */
+    .canvas-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    .movable {
+      position: absolute;
+      left: 0;
+      top: 0;
+      cursor: grab;
+      touch-action: none;
+      will-change: transform;
+      transition: transform 0.55s var(--spring);
+    }
+
+    .movable.is-dragging {
+      cursor: grabbing;
+      transition: none !important;
+    }
+
+    /* ======================================================================
+       5. ALL LIQUID GLASS COMPONENTS
+       ====================================================================== */
+    /* 1. Play Button */
+    .lg-play-btn {
+      height: 58px;
+      padding: 0 30px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 16px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* 2. Action Button (Droplet melts in) */
+    .action-merge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .action-main-pill {
+      height: 46px;
+      min-width: 176px;
       padding: 0 20px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 13.5px;
       font-weight: 600;
-      color: #fff;
-      min-width: 118px;
-      transition:
-        min-width 0.45s var(--spring-bounce),
-        transform 0.4s var(--spring-bounce);
+      transition: min-width 0.45s var(--spring);
     }
 
-    .gooey-merge-wrap.merged .merge-pill-surface {
-      min-width: 146px;
-    }
+    .action-merge-group.merged .action-main-pill { min-width: 210px; }
 
-    .merge-arrow-droplet {
-      position: relative;
-      z-index: 1;
-      width: 40px;
-      height: 40px;
+    .action-drop-circle {
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      margin-left: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      transition:
-        transform 0.48s var(--spring-bounce),
-        opacity 0.24s ease;
+      transition: transform 0.48s var(--spring), opacity 0.25s ease;
     }
 
-    .gooey-merge-wrap:hover:not(.merged) .merge-arrow-droplet {
-      transform: translateX(3px) scale(1.06);
-    }
-
-    .gooey-merge-wrap.merged .merge-arrow-droplet {
-      transform: translateX(-42px) scale(0.5);
+    .action-merge-group.merged .action-drop-circle {
+      transform: translateX(-52px) scale(0.3);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* ==========================================================================
-       2. TRAVEL (GlassTabs — Spring-Traveling Lens)
-       ========================================================================== */
-    .glass-tabs {
+    /* 3. Tabs with Travelling Magnifying Lens */
+    .tabs-track {
       position: relative;
       display: inline-flex;
+      align-items: center;
       padding: 4px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 14, 24, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
 
-    .travel-lens {
+    .tabs-lens {
       position: absolute;
       top: 4px;
+      bottom: 4px;
       left: 4px;
-      height: calc(100% - 8px);
-      width: 78px;
+      width: 66px;
       border-radius: 999px;
       pointer-events: none;
       z-index: 1;
-      background: transparent;
-      backdrop-filter: url(#lg-pill) saturate(125%);
-      -webkit-backdrop-filter: url(#lg-pill) saturate(125%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
-      transition: transform 0.46s var(--spring-bounce);
-    }
-
-    @keyframes lens-stretch {
-      0%   { scale: 1 1; }
-      35%  { scale: 1.24 0.86; }
-      70%  { scale: 0.94 1.05; }
-      100% { scale: 1 1; }
-    }
-
-    .travel-lens.stretching {
-      animation: lens-stretch 0.46s ease-out;
+      transition: transform 0.52s var(--spring), width 0.42s var(--spring-soft);
     }
 
     .tab-btn {
       position: relative;
-      z-index: 2;
-      appearance: none;
+      z-index: 3;
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.74);
-      font: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      width: 78px;
-      height: 36px;
+      height: 34px;
+      padding: 0 15px;
       border-radius: 999px;
-      cursor: pointer;
-      transition: color 0.18s ease;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
     }
 
-    .tab-btn.active {
-      color: #ffffff;
-    }
+    .tab-btn.active { color: #ffffff; }
 
-    /* ==========================================================================
-       3. FLIP (Switch) & SLIDE (RangeSlider — Swelling Refractive Lens Thumb)
-       ========================================================================== */
-    .controls-pair {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .switch-label {
+    /* 4. Badge */
+    .lg-badge {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 650;
     }
 
-    .glass-switch {
+    /* 5. Slide to Confirm */
+    .slide-track {
       position: relative;
-      width: 64px;
-      height: 34px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      cursor: pointer;
-      transition: background 0.26s ease;
-    }
-
-    .glass-switch.on {
-      background: rgba(48, 209, 88, 0.72);
-    }
-
-    .glass-switch-knob {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 34px;
-      height: 28px;
-      border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-      transition:
-        transform 0.38s var(--spring-bounce),
-        background 0.18s ease,
-        box-shadow 0.18s ease;
-    }
-
-    .glass-switch.on .glass-switch-knob {
-      transform: translateX(24px);
-    }
-
-    /* Pressing swells knob into crystal-clear refracting glass */
-    .glass-switch:active .glass-switch-knob {
-      transform: scale(1.32, 1.2);
-      background: transparent;
-      backdrop-filter: url(#lg-pill) saturate(125%);
-      -webkit-backdrop-filter: url(#lg-pill) saturate(125%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
-    }
-
-    .glass-switch.on:active .glass-switch-knob {
-      transform: translateX(24px) scale(1.32, 1.2);
-    }
-
-    .glass-switch.on:active .glass-switch-knob {
-      transform: translateX(24px) scale(1.28, 1.18);
-    }
-
-    /* Pure CSS Refractive Range Slider */
-    .slider-wrap {
-      flex: 1;
-      min-width: 210px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .glass-slider-track {
-      position: relative;
-      flex: 1;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      cursor: pointer;
-      touch-action: none;
-    }
-
-    .glass-slider-fill {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 62%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
-    }
-
-    .glass-slider-thumb {
-      position: absolute;
-      top: 50%;
-      left: 62%;
-      width: 30px;
-      height: 22px;
-      transform: translate(-50%, -50%);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
-      transition:
-        width 0.28s var(--spring-bounce),
-        height 0.28s var(--spring-bounce),
-        background 0.18s ease;
-    }
-
-    /* Holding the slider thumb opens it into a wide clear refractive lens */
-    .glass-slider-track.dragging .glass-slider-thumb,
-    .glass-slider-track:active .glass-slider-thumb {
-      width: 52px;
-      height: 34px;
-      background: transparent;
-      backdrop-filter: url(#lg-pill) saturate(125%);
-      -webkit-backdrop-filter: url(#lg-pill) saturate(125%);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
-    }
-
-    .slider-val {
-      font-variant-numeric: tabular-nums;
-      font-size: 0.82rem;
-      font-weight: 600;
-      min-width: 36px;
-      text-align: right;
-    }
-
-    /* ==========================================================================
-       4. DRAG (GlassSlideToConfirm — Refractive Lens Thumb Over Track)
-       ========================================================================== */
-    .slide-confirm-track {
-      position: relative;
+      width: 268px;
       height: 54px;
       border-radius: 999px;
-      padding: 5px;
+      background: rgba(10, 14, 24, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      user-select: none;
-      touch-action: none;
+      padding: 4px;
+    }
+
+    .slide-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: ew-resize;
+      z-index: 3;
+      transition: transform 0.42s var(--spring);
+    }
+
+    .slide-thumb.dragging { transition: none; }
+
+    .slide-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+      padding-left: 22px;
+    }
+
+    /* 6. Weather & Calendar Cards */
+    .glass-card {
+      width: 178px;
+      min-height: 136px;
+      border-radius: 24px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .weather-city { font-size: 13px; font-weight: 600; opacity: 0.92; }
+    .weather-deg { font-size: 36px; font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+    .weather-meta { font-size: 11px; opacity: 0.84; }
+    .cal-day { font-size: 11px; font-weight: 700; color: #ff6b6b; text-transform: uppercase; letter-spacing: 0.08em; }
+    .cal-date { font-size: 38px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
+
+    /* 7. Brightness Slider */
+    .slider-panel {
+      width: 268px;
+      padding: 12px 16px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .slider-control {
+      position: relative;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      cursor: ew-resize;
+    }
+
+    .slider-rail {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
       overflow: hidden;
     }
 
-    .slide-confirm-label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: rgba(255, 255, 255, 0.88);
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+    .slider-fill {
+      height: 100%;
+      width: 45%;
+      background: #ffffff;
+      border-radius: 999px;
     }
 
-    .slide-confirm-thumb {
+    .slider-lens-thumb {
       position: absolute;
-      left: 5px;
-      top: 5px;
-      width: 58px;
-      height: 44px;
+      top: 50%;
+      left: 45%;
+      width: 34px;
+      height: 24px;
+      transform: translate(-50%, -50%);
       border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      cursor: grab;
-      z-index: 3;
-      background: transparent;
-      backdrop-filter: url(#lg-pill) saturate(125%);
-      -webkit-backdrop-filter: url(#lg-pill) saturate(125%);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
-      transition: transform 0.44s var(--spring-bounce);
+      transition: width 0.28s var(--spring), height 0.28s var(--spring);
     }
 
-    .slide-confirm-thumb.dragging {
-      cursor: grabbing;
-      transition: none;
-      scale: 1.08 1.04;
+    .slider-control.dragging .slider-lens-thumb,
+    .slider-control:active .slider-lens-thumb {
+      width: 54px;
+      height: 34px;
     }
 
-    /* ==========================================================================
-       5. STRETCH (GlassSelect — Menu Stretches Out on Pure CSS Liquid Neck)
-       ========================================================================== */
-    .select-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-    }
-
-    .glass-select-trigger {
-      appearance: none;
-      border: 0;
-      color: #fff;
-      font: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 10px 16px;
+    /* 8. Switch & Checkbox (iOS 26 Liquid Glass) */
+    .toggle-pill-row {
+      height: 54px;
+      padding: 0 14px 0 18px;
       border-radius: 999px;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      min-width: 175px;
-      justify-content: space-between;
+      gap: 12px;
+      background: rgba(12, 16, 26, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
 
-    .glass-select-menu {
+    .lg-switch {
+      position: relative;
+      isolation: isolate;
+      width: 64px;
+      height: 34px;
+      border-radius: 999px;
+      background: rgba(120, 120, 128, 0.34);
+      cursor: pointer;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+        inset 0 2px 6px rgba(0, 0, 0, 0.28);
+      transition: background 0.32s ease, box-shadow 0.32s ease;
+    }
+
+    .lg-switch::before {
+      content: "";
       position: absolute;
-      right: 0;
-      bottom: calc(100% + 10px);
-      width: 195px;
-      border-radius: 22px;
-      padding: 6px;
-      z-index: 40;
-      opacity: 0;
-      transform-origin: bottom right;
-      transform: scaleY(0.35) scaleX(0.72) translateY(18px);
+      inset: 0;
+      border-radius: inherit;
+      -webkit-backdrop-filter: url(#lg-pill) saturate(135%) brightness(1.06);
+      backdrop-filter: url(#lg-pill) saturate(135%) brightness(1.06);
       pointer-events: none;
-      transition:
-        opacity 0.2s ease,
-        transform 0.44s var(--spring-bounce);
+      z-index: 0;
     }
 
-    .glass-select-menu.open {
+    .lg-switch.on {
+      background: rgba(48, 209, 88, 0.72);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 0 18px rgba(48, 209, 88, 0.35);
+    }
+
+    .lg-switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 36px;
+      height: 28px;
+      border-radius: 999px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.95),
+        inset 0 1px 1px #ffffff,
+        0 3px 10px rgba(0, 0, 0, 0.32);
+      transition:
+        transform 0.44s var(--spring),
+        width 0.32s var(--spring),
+        height 0.32s var(--spring),
+        top 0.32s var(--spring),
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+
+    .lg-switch-knob::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      -webkit-backdrop-filter: url(#lg-pill) saturate(145%) brightness(1.1);
+      backdrop-filter: url(#lg-pill) saturate(145%) brightness(1.1);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .lg-switch.on .lg-switch-knob {
+      transform: translateX(22px);
+    }
+
+    .lg-switch:active .lg-switch-knob,
+    .lg-switch.swelling .lg-switch-knob {
+      top: -1px;
+      width: 44px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.62),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.18),
+        0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .lg-switch:active .lg-switch-knob::before,
+    .lg-switch.swelling .lg-switch-knob::before {
       opacity: 1;
-      transform: scaleY(1) scaleX(1) translateY(0);
+    }
+
+    .lg-switch.on:active .lg-switch-knob,
+    .lg-switch.on.swelling .lg-switch-knob {
+      transform: translateX(14px);
+    }
+
+    .lg-checkbox {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .lg-checkbox svg {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.18s ease, transform 0.28s var(--spring);
+    }
+
+    .lg-checkbox.checked svg { opacity: 1; transform: scale(1); }
+
+    /* 9. Select */
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lg-select-btn {
+      height: 44px;
+      min-width: 192px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lg-select-list {
+      position: absolute;
+      top: 52px;
+      width: 204px;
+      padding: 6px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.92);
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.22s ease, transform 0.36s var(--spring);
+    }
+
+    .select-wrap.open .lg-select-list {
+      opacity: 1;
+      transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    .select-option {
-      width: 100%;
-      appearance: none;
+    .select-opt {
       border: 0;
       background: transparent;
-      color: #fff;
-      font: inherit;
-      font-size: 0.86rem;
-      font-weight: 500;
-      padding: 9px 12px;
-      border-radius: 14px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 550;
+      text-align: left;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      cursor: pointer;
+      color: #ffffff;
     }
 
-    .select-option:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
+    .select-opt:hover { background: rgba(255, 255, 255, 0.18); }
 
-    /* ==========================================================================
-       FLOATING BOTTOM TAB BAR (iOS 26 Dock)
-       ========================================================================== */
-    .bottom-dock {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dock-pill {
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 5px;
+    /* 10. Button Group */
+    .lg-btn-group {
+      height: 44px;
       border-radius: 999px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
     }
 
-    .dock-lens {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      width: 80px;
-      height: calc(100% - 10px);
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 1;
-      background: transparent;
-      backdrop-filter: url(#lg-pill) saturate(125%);
-      -webkit-backdrop-filter: url(#lg-pill) saturate(125%);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
-      transition: transform 0.44s var(--spring-bounce);
-    }
-
-    .dock-tab {
-      position: relative;
-      z-index: 2;
-      appearance: none;
+    .grp-item {
       border: 0;
       background: transparent;
-      color: rgba(255, 255, 255, 0.72);
-      font: inherit;
-      font-size: 0.68rem;
-      font-weight: 600;
-      width: 80px;
-      height: 46px;
+      height: 34px;
+      padding: 0 11px;
       border-radius: 999px;
-      display: flex;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #ffffff;
+    }
+
+    .grp-item:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .grp-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* 11. Dropdown Menu & Popover */
+    .menu-anchor {
+      position: relative;
+      display: inline-flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+    }
+
+    .lg-pill-trigger {
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .lg-floating-panel {
+      position: absolute;
+      top: 52px;
+      min-width: 196px;
+      padding: 8px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
       gap: 3px;
-      cursor: pointer;
-      transition: color 0.18s ease;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.94);
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.2s ease, transform 0.34s var(--spring);
     }
 
-    .dock-tab svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      stroke-width: 2;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .menu-anchor.open .lg-floating-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
-    .dock-tab.active {
+    /* 12. Search & Input with Budding Droplets */
+    .search-droplets-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lg-search-bar {
+      width: 210px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lg-search-bar input,
+    .lg-input-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 500;
       color: #ffffff;
+    }
+
+    .lg-search-bar input::placeholder,
+    .lg-input-box input::placeholder {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .lg-bud-droplet {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      display: grid;
+      place-items: center;
+      transition: transform 0.42s var(--spring), opacity 0.22s ease;
+    }
+
+    .lg-bud-droplet.hidden-drop {
+      transform: translateX(-34px) scale(0.32);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lg-input-box {
+      width: 218px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-clear-drop {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.26);
+      display: grid;
+      place-items: center;
+      flex: none;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.28s var(--spring), opacity 0.18s ease;
+    }
+
+    .input-clear-drop.visible { transform: scale(1); opacity: 1; }
+
+    /* 13. Accordion */
+    .lg-acc-item {
+      width: 268px;
+      border-radius: 20px;
+      padding: 13px 16px;
+    }
+
+    .acc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      font-size: 12px;
+      opacity: 0.88;
+      line-height: 1.45;
+      transition: max-height 0.32s ease, margin-top 0.32s ease;
+    }
+
+    .lg-acc-item.open .acc-body { max-height: 90px; margin-top: 8px; }
+
+    /* 14. Floating Toast */
+    .toast-float {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 24px);
+      z-index: 960;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.38s var(--spring);
+    }
+
+    .toast-float.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .lg-toast-pill {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes jelly {
+      0% { transform: scale(1, 1); }
+      25% { transform: scale(1.07, 0.93); }
+      50% { transform: scale(0.95, 1.05); }
+      75% { transform: scale(1.02, 0.98); }
+      100% { transform: scale(1, 1); }
+    }
+    .jelly-pop { animation: jelly 0.48s var(--spring); }
+
+    @media (max-width: 720px) {
+      html, body {
+        overflow-y: auto;
+      }
+      .canvas-stage {
+        position: relative;
+        min-height: 1350px;
+        overflow: visible;
+      }
     }
   </style>
 </head>
-<body class="mode-photo">
-  <!-- LIVE BACKDROPS -->
-  <div class="photo-scene" aria-hidden="true"></div>
-  <div class="solar-scene" aria-hidden="true">
-    <div class="sun-corona-outer"></div>
-    <div class="sun-rays"></div>
-    <div class="sun-disk"></div>
-  </div>
-  <div class="wallpaper-scene" aria-hidden="true"></div>
-
-  <!-- True Optical SVG Pipeline: Converging Snell's Law RGB Dispersion + Real Environment Fresnel Reflection -->
-  <svg style="position:fixed;width:0;height:0;pointer-events:none" aria-hidden="true">
+<body data-material="clear">
+  <!-- SVG ICON SPRITE -->
+  <svg class="svg-sprite" aria-hidden="true">
     <defs>
-      <filter id="lg-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="map-card" result="optMap" preserveAspectRatio="none" />
-        <!-- Realistic Crown Glass Dispersion (subtle 3.5% R/B spread) -->
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="44.4" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="46" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="47.6" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB" />
-        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
-        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG" />
-        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted" />
-        <!-- Real Environment Fresnel Rim Reflection (uses Blue channel Schlick mask) -->
-        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="9" edgeMode="duplicate" result="envBlur" />
-        <feColorMatrix in="envBlur" type="saturate" values="1.65" result="envSat" />
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- CALIBRATED SVG SQUIRCLE SDF OPTICAL PIPELINE -->
+  <svg style="position:fixed;width:0;height:0;pointer-events:none" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="lg-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="map-pill" result="optMap" preserveAspectRatio="none"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="36" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="38" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="40" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB"/>
+        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG"/>
+        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted"/>
+        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" edgeMode="duplicate" result="envBlur"/>
+        <feColorMatrix in="envBlur" type="saturate" values="1.65" result="envSat"/>
         <feComponentTransfer in="envSat" result="envBright">
-          <feFuncR type="linear" slope="1.32" intercept="0.04" />
-          <feFuncG type="linear" slope="1.32" intercept="0.04" />
-          <feFuncB type="linear" slope="1.32" intercept="0.04" />
+          <feFuncR type="linear" slope="1.28" intercept="0.04"/>
+          <feFuncG type="linear" slope="1.28" intercept="0.04"/>
+          <feFuncB type="linear" slope="1.28" intercept="0.04"/>
         </feComponentTransfer>
-        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel" />
-        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.68" k4="0" result="withEnv" />
-        <!-- Environment-Colored Directional Specular Rim -->
-        <feSpecularLighting class="env-spec" in="optMap" surfaceScale="5" specularConstant="1.15" specularExponent="95" lighting-color="#ffd9b3" result="spec">
-          <feDistantLight class="env-light" azimuth="270" elevation="20" />
+        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel"/>
+        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="withEnv"/>
+        <feSpecularLighting in="optMap" surfaceScale="4" specularConstant="1.15" specularExponent="88" lighting-color="#fff8ee" result="spec">
+          <feDistantLight azimuth="255" elevation="24"/>
         </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec" />
-        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.38" k4="0" />
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec"/>
+        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.34" k4="0"/>
       </filter>
 
-      <filter id="lg-pill" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="map-pill" result="optMap" preserveAspectRatio="none" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="32.8" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="34" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="35.2" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB" />
-        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
-        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG" />
-        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted" />
-        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="7" edgeMode="duplicate" result="envBlur" />
-        <feColorMatrix in="envBlur" type="saturate" values="1.65" result="envSat" />
+      <filter id="lg-bar" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="map-bar" result="optMap" preserveAspectRatio="none"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="34" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="36" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="38" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB"/>
+        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG"/>
+        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted"/>
+        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" edgeMode="duplicate" result="envBlur"/>
+        <feColorMatrix in="envBlur" type="saturate" values="1.6" result="envSat"/>
         <feComponentTransfer in="envSat" result="envBright">
-          <feFuncR type="linear" slope="1.32" intercept="0.04" />
-          <feFuncG type="linear" slope="1.32" intercept="0.04" />
-          <feFuncB type="linear" slope="1.32" intercept="0.04" />
+          <feFuncR type="linear" slope="1.26" intercept="0.04"/>
+          <feFuncG type="linear" slope="1.26" intercept="0.04"/>
+          <feFuncB type="linear" slope="1.26" intercept="0.04"/>
         </feComponentTransfer>
-        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel" />
-        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="withEnv" />
-        <feSpecularLighting class="env-spec" in="optMap" surfaceScale="4" specularConstant="1.1" specularExponent="90" lighting-color="#ffd9b3" result="spec">
-          <feDistantLight class="env-light" azimuth="270" elevation="20" />
+        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel"/>
+        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.62" k4="0" result="withEnv"/>
+        <feSpecularLighting in="optMap" surfaceScale="3.8" specularConstant="1.1" specularExponent="90" lighting-color="#fff8ee" result="spec">
+          <feDistantLight azimuth="255" elevation="24"/>
         </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec" />
-        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.36" k4="0" />
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec"/>
+        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.32" k4="0"/>
       </filter>
 
       <filter id="lg-circle" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="map-circle" result="optMap" preserveAspectRatio="none" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="65.6" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="68" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="70.4" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB" />
-        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
-        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG" />
-        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted" />
-        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="8" edgeMode="duplicate" result="envBlur" />
-        <feColorMatrix in="envBlur" type="saturate" values="1.7" result="envSat" />
+        <feImage id="map-circle" result="optMap" preserveAspectRatio="none"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="48" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="51" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="54" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB"/>
+        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG"/>
+        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted"/>
+        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" edgeMode="duplicate" result="envBlur"/>
+        <feColorMatrix in="envBlur" type="saturate" values="1.7" result="envSat"/>
         <feComponentTransfer in="envSat" result="envBright">
-          <feFuncR type="linear" slope="1.35" intercept="0.04" />
-          <feFuncG type="linear" slope="1.35" intercept="0.04" />
-          <feFuncB type="linear" slope="1.35" intercept="0.04" />
+          <feFuncR type="linear" slope="1.32" intercept="0.04"/>
+          <feFuncG type="linear" slope="1.32" intercept="0.04"/>
+          <feFuncB type="linear" slope="1.32" intercept="0.04"/>
         </feComponentTransfer>
-        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel" />
-        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.72" k4="0" result="withEnv" />
-        <feSpecularLighting class="env-spec" in="optMap" surfaceScale="7" specularConstant="1.2" specularExponent="85" lighting-color="#ffd9b3" result="spec">
-          <feDistantLight class="env-light" azimuth="270" elevation="22" />
+        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel"/>
+        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="0" result="withEnv"/>
+        <feSpecularLighting in="optMap" surfaceScale="6" specularConstant="1.2" specularExponent="85" lighting-color="#fff8ee" result="spec">
+          <feDistantLight azimuth="255" elevation="24"/>
         </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec" />
-        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.4" k4="0" />
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec"/>
+        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.38" k4="0"/>
       </filter>
 
-      <!-- Dedicated Independent Filter for Draggable Lens so moving it doesn't rotate card highlights -->
-      <filter id="lg-lens-free" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage id="map-lens-free" result="optMap" preserveAspectRatio="none" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="65.6" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="68" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG" />
-        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="70.4" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB" />
-        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR" />
-        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG" />
-        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB" />
-        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG" />
-        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted" />
-        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask" />
-        <feGaussianBlur in="SourceGraphic" stdDeviation="10" edgeMode="duplicate" result="envBlur" />
-        <feColorMatrix in="envBlur" type="saturate" values="1.75" result="envSat" />
+      <filter id="lg-card" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage id="map-card" result="optMap" preserveAspectRatio="none"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="40" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispR"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="42" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispG"/>
+        <feDisplacementMap in="SourceGraphic" in2="optMap" scale="44" xChannelSelector="R" yChannelSelector="G" edgeMode="duplicate" result="dispB"/>
+        <feColorMatrix in="dispR" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanR"/>
+        <feColorMatrix in="dispG" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="chanG"/>
+        <feColorMatrix in="dispB" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="chanB"/>
+        <feBlend in="chanR" in2="chanG" mode="screen" result="chanRG"/>
+        <feBlend in="chanRG" in2="chanB" mode="screen" result="refracted"/>
+        <feColorMatrix in="optMap" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 0" result="fresnelMask"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" edgeMode="duplicate" result="envBlur"/>
+        <feColorMatrix in="envBlur" type="saturate" values="1.65" result="envSat"/>
         <feComponentTransfer in="envSat" result="envBright">
-          <feFuncR type="linear" slope="1.38" intercept="0.04" />
-          <feFuncG type="linear" slope="1.38" intercept="0.04" />
-          <feFuncB type="linear" slope="1.38" intercept="0.04" />
+          <feFuncR type="linear" slope="1.28" intercept="0.04"/>
+          <feFuncG type="linear" slope="1.28" intercept="0.04"/>
+          <feFuncB type="linear" slope="1.28" intercept="0.04"/>
         </feComponentTransfer>
-        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel" />
-        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.78" k4="0" result="withEnv" />
-        <feSpecularLighting class="env-spec" in="optMap" surfaceScale="7" specularConstant="1.25" specularExponent="85" lighting-color="#ffd9b3" result="spec">
-          <feDistantLight id="freeLensLight" azimuth="270" elevation="22" />
+        <feComposite in="envBright" in2="fresnelMask" operator="in" result="envFresnel"/>
+        <feComposite in="refracted" in2="envFresnel" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="withEnv"/>
+        <feSpecularLighting in="optMap" surfaceScale="4.5" specularConstant="1.15" specularExponent="92" lighting-color="#fff8ee" result="spec">
+          <feDistantLight azimuth="255" elevation="24"/>
         </feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec" />
-        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.42" k4="0" />
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="clippedSpec"/>
+        <feComposite in="withEnv" in2="clippedSpec" operator="arithmetic" k1="0" k2="1" k3="0.34" k4="0"/>
       </filter>
     </defs>
   </svg>
 
-  <!-- Free-Floating Draggable Liquid Glass Lens (Drag over the Sun!) -->
-  <div class="pure-glass solar-inspector-lens" id="solarLens" title="Drag me over the sun">
-    <span class="lens-hint">Drag Lens</span>
+  <!-- 7-IMAGE CROSSFADE BACKDROP -->
+  <div class="bg-layer" id="bgLayerA" style="opacity:1"></div>
+  <div class="bg-layer" id="bgLayerB" style="opacity:0"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- CRISP BACKDROP TYPOGRAPHY FOR INSPECTING RIM REFRACTION -->
+  <div class="optical-test-type" aria-hidden="true">
+    <div class="digits mono">0123456789 · 05:00</div>
+    <div class="words">Drag any Liquid Glass component over this text</div>
   </div>
 
-  <!-- TOP FLOATING TOOLBAR -->
-  <header class="top-toolbar">
-    <div class="pure-glass glass-pill-optics toolbar-pill">
-      <button class="icon-btn" type="button" id="jiggleAllBtn" title="Pulse All Glass">
-        <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-      </button>
-    </div>
-
-    <button class="pure-glass glass-pill-optics mode-pill-btn" type="button" id="backdropToggleBtn">
-      Backdrop: Ocean Sunset
+  <!-- MINIMAL FLOATING TOP BAR -->
+  <nav class="hud-bar" aria-label="Canvas controls">
+    <button class="lg-surface lg-circle hud-circle-btn" id="bgPrevBtn" type="button" aria-label="Previous background">
+      <svg class="icon"><use href="#i-chevron-left"/></svg>
+    </button>
+    <div class="lg-surface lg-pill hud-pill mono" id="bgCounter">0 / 0</div>
+    <button class="lg-surface lg-circle hud-circle-btn" id="bgNextBtn" type="button" aria-label="Next background">
+      <svg class="icon"><use href="#i-chevron-right"/></svg>
     </button>
 
-    <div class="pure-glass glass-pill-optics toolbar-pill">
-      <button class="icon-btn" type="button" id="clarityToggleBtn" title="Toggle Clarity / Satin">
-        <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-      </button>
+    <div class="lg-surface lg-bar hud-mat-group" role="group" aria-label="Material">
+      <button class="hud-mat-btn active" type="button" data-mat="clear">Clear</button>
+      <button class="hud-mat-btn" type="button" data-mat="frosted">Frosted</button>
+      <button class="hud-mat-btn" type="button" data-mat="tinted">Tinted</button>
     </div>
-  </header>
 
-  <!-- MAIN LIQUID GLASS COMPONENT STACK -->
-  <main class="kit-stack">
-    <!-- 1. PRESS & MERGE (GlassButton + GlassActionButton) -->
-    <section class="pure-glass glass-section">
-      <div class="section-head">
-        <span class="section-title">GlassButton &amp; GlassActionButton</span>
-        <span class="verb-tag">press · merge</span>
-      </div>
-      <div class="actions-row">
-        <button class="pure-glass glass-pill-optics glass-btn" type="button">Get started</button>
-        <button class="pure-glass glass-pill-optics glass-btn tinted-sky" type="button">Save</button>
-
-        <!-- Gooey Merging Action Button -->
-        <div class="gooey-merge-wrap" id="actionMergeBtn" role="button" tabindex="0">
-          <div class="pure-glass glass-pill-optics merge-pill-surface" id="mergeLabel">Deploy</div>
-          <div class="pure-glass glass-circle-optics merge-arrow-droplet" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. TRAVEL (GlassTabs) -->
-    <section class="pure-glass glass-section">
-      <div class="section-head">
-        <span class="section-title">GlassTabs</span>
-        <span class="verb-tag">travel</span>
-      </div>
-      <div class="glass-tabs" role="tablist">
-        <div class="travel-lens" id="travelLens"></div>
-        <button class="tab-btn active" type="button" data-i="0">Day</button>
-        <button class="tab-btn" type="button" data-i="1">Week</button>
-        <button class="tab-btn" type="button" data-i="2">Month</button>
-        <button class="tab-btn" type="button" data-i="3">Year</button>
-      </div>
-    </section>
-
-    <!-- 3. FLIP (Switch) & SLIDE (RangeSlider) -->
-    <section class="pure-glass glass-section">
-      <div class="section-head">
-        <span class="section-title">Switch &amp; RangeSlider</span>
-        <span class="verb-tag">flip · slide</span>
-      </div>
-      <div class="controls-pair">
-        <label class="switch-label">
-          <div class="glass-switch on" id="glassSwitch" role="switch" aria-checked="true" tabindex="0">
-            <div class="glass-switch-knob"></div>
-          </div>
-          <span>Hold knob</span>
-        </label>
-
-        <div class="slider-wrap">
-          <div class="glass-slider-track" id="sliderTrack">
-            <div class="glass-slider-fill" id="sliderFill"></div>
-            <div class="glass-slider-thumb" id="sliderThumb"></div>
-          </div>
-          <span class="slider-val" id="sliderVal">62%</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. DRAG (GlassSlideToConfirm) -->
-    <section class="pure-glass glass-section">
-      <div class="section-head">
-        <span class="section-title">GlassSlideToConfirm</span>
-        <span class="verb-tag">drag</span>
-      </div>
-      <div class="pure-glass glass-pill-optics slide-confirm-track" id="confirmTrack">
-        <div class="slide-confirm-thumb" id="confirmThumb">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </div>
-        <span class="slide-confirm-label" id="confirmLabel">Slide to confirm</span>
-      </div>
-    </section>
-
-    <!-- 5. STRETCH (GlassSelect + Continuous IOR Spectrum) -->
-    <section class="pure-glass glass-section">
-      <div class="section-head">
-        <span class="section-title">GlassSelect &amp; Snell IOR</span>
-        <span class="verb-tag" id="iorLiveBadge">n = 1.50</span>
-      </div>
-      <div class="select-row" style="margin-bottom: 14px;">
-        <span style="font-size:0.86rem;color:var(--text-secondary)">Optical Medium</span>
-        <button class="pure-glass glass-pill-optics glass-select-trigger" type="button" id="selectTrigger">
-          <span id="selectValue">Crown Glass</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-
-        <div class="pure-glass glass-select-menu" id="selectMenu" role="listbox">
-          <button class="select-option" type="button" data-val="Pure Water" data-ior="1.33">Pure Water <span>1.33</span></button>
-          <button class="select-option" type="button" data-val="Crown Glass" data-ior="1.50">Crown Glass <span>1.50</span></button>
-          <button class="select-option" type="button" data-val="Sapphire" data-ior="1.77">Sapphire <span>1.77</span></button>
-          <button class="select-option" type="button" data-val="Diamond" data-ior="2.00">Diamond <span>2.00</span></button>
-        </div>
-      </div>
-      <div class="slider-wrap">
-        <span style="font-size:0.78rem;color:var(--text-secondary);min-width:52px;">Index n</span>
-        <div class="glass-slider-track" id="iorSliderTrack">
-          <div class="glass-slider-fill" id="iorSliderFill" style="width: 50%;"></div>
-          <div class="glass-slider-thumb" id="iorSliderThumb" style="left: 50%;"></div>
-        </div>
-        <span class="slider-val" id="iorSliderVal">1.50</span>
-      </div>
-    </section>
-  </main>
-
-  <!-- FLOATING BOTTOM TAB BAR -->
-  <nav class="bottom-dock" aria-label="Bottom Navigation">
-    <div class="pure-glass glass-pill-optics dock-pill">
-      <div class="dock-lens" id="dockLens"></div>
-      <button class="dock-tab active" type="button" data-d="0">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Home</span>
-      </button>
-      <button class="dock-tab" type="button" data-d="1">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
-        <span>Solar</span>
-      </button>
-      <button class="dock-tab" type="button" data-d="2">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-        <span>Controls</span>
-      </button>
-    </div>
+    <button class="lg-surface lg-circle hud-circle-btn" id="resetLayoutBtn" type="button" title="Reset component positions" aria-label="Reset positions">
+      <svg class="icon sm"><use href="#i-refresh"/></svg>
+    </button>
   </nav>
 
+  <!-- FREE-MOVABLE SINGLE PAGE PLAYGROUND -->
+  <main class="canvas-stage" id="canvasStage">
+
+    <!-- 01. Play Button -->
+    <div class="movable" data-slot="0">
+      <button class="lg-surface lg-pill lg-play-btn" id="playBtn" type="button">
+        <svg class="icon"><use href="#i-play"/></svg>
+        <span>Play</span>
+      </button>
+    </div>
+
+    <!-- 02. Action Button (Droplet melts in) -->
+    <div class="movable" data-slot="1">
+      <div class="action-merge-group" id="actionMergeGroup" role="button" tabindex="0">
+        <div class="lg-surface lg-pill action-main-pill" id="actionMainLabel">Deploy to production</div>
+        <div class="lg-surface lg-circle action-drop-circle" aria-hidden="true">
+          <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03. Tabs with Travelling Magnifying Lens -->
+    <div class="movable" data-slot="2">
+      <div class="tabs-track" id="tabsTrack" role="tablist">
+        <div class="lg-surface lg-pill tabs-lens" id="tabsLens" aria-hidden="true"></div>
+        <button class="tab-btn active" type="button" role="tab">Day</button>
+        <button class="tab-btn" type="button" role="tab">Week</button>
+        <button class="tab-btn" type="button" role="tab">Month</button>
+        <button class="tab-btn" type="button" role="tab">Year</button>
+      </div>
+    </div>
+
+    <!-- 04. Badge -->
+    <div class="movable" data-slot="3">
+      <div class="lg-surface lg-pill lg-badge">New</div>
+    </div>
+
+    <!-- 05. Slide to Confirm -->
+    <div class="movable" data-slot="4">
+      <div class="slide-track" id="slideConfirmTrack">
+        <div class="lg-surface lg-circle slide-thumb" id="slideConfirmThumb" data-no-drag>
+          <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </div>
+        <span class="slide-label" id="slideConfirmLabel">Slide to stop</span>
+      </div>
+    </div>
+
+    <!-- 06. Weather Card -->
+    <div class="movable" data-slot="5">
+      <div class="lg-surface lg-card-m glass-card">
+        <span class="weather-city">Istanbul</span>
+        <span class="weather-deg">16°</span>
+        <span class="weather-meta">Cloudy · H:19° L:15°</span>
+      </div>
+    </div>
+
+    <!-- 07. Calendar Card -->
+    <div class="movable" data-slot="6">
+      <div class="lg-surface lg-card-m glass-card">
+        <span class="cal-day">Monday</span>
+        <span class="cal-date">7</span>
+        <span class="weather-meta">Design review · 10:00</span>
+      </div>
+    </div>
+
+    <!-- 08. Brightness Slider -->
+    <div class="movable" data-slot="7">
+      <div class="lg-surface lg-card-m slider-panel">
+        <div class="slider-header">
+          <span>Brightness</span>
+          <span class="mono" id="brightnessVal">45</span>
+        </div>
+        <div class="slider-control" id="brightnessSlider" data-no-drag>
+          <div class="slider-rail"><div class="slider-fill" id="brightnessFill"></div></div>
+          <div class="lg-surface lg-pill slider-lens-thumb" id="brightnessThumb"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09. Switch & Checkbox Pill (iOS 26 Liquid Glass) -->
+    <div class="movable" data-slot="8">
+      <div class="toggle-pill-row">
+        <span style="font-size:13px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,0.4)">Alerts</span>
+        <div class="lg-switch on" id="notifSwitch" role="switch" aria-checked="true" tabindex="0" data-no-drag>
+          <div class="lg-switch-knob" id="notifSwitchKnob"></div>
+        </div>
+        <span class="grp-sep"></span>
+        <div class="lg-surface lg-card-m lg-checkbox checked" id="deviceCheckbox" role="checkbox" aria-checked="true" tabindex="0" data-no-drag>
+          <svg class="icon sm"><use href="#i-check"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Select -->
+    <div class="movable" data-slot="9">
+      <div class="select-wrap" id="deliverySelectWrap">
+        <button class="lg-surface lg-pill lg-select-btn" id="deliverySelectBtn" type="button">
+          <span id="deliverySelectVal">Choose a speed</span>
+          <svg class="icon sm"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="lg-surface lg-card-m lg-select-list">
+          <button class="select-opt" type="button" data-val="Standard · Free">Standard · Free</button>
+          <button class="select-opt" type="button" data-val="Express · 2 days">Express · 2 days</button>
+          <button class="select-opt" type="button" data-val="Same-Day Courier">Same-Day Courier</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Button Group -->
+    <div class="movable" data-slot="10">
+      <div class="lg-surface lg-bar lg-btn-group">
+        <button class="grp-item" type="button" data-toast-msg="Navigated back"><svg class="icon sm"><use href="#i-chevron-left"/></svg>Back</button>
+        <span class="grp-sep"></span>
+        <button class="grp-item" type="button" data-toast-msg="Archived"><svg class="icon sm"><use href="#i-archive"/></svg>Archive</button>
+        <span class="grp-sep"></span>
+        <button class="grp-item" type="button" data-toast-msg="Reported"><svg class="icon sm"><use href="#i-flag"/></svg>Report</button>
+        <span class="grp-sep"></span>
+        <button class="grp-item" type="button" data-toast-msg="Snoozed 1h"><svg class="icon sm"><use href="#i-clock"/></svg>Snooze</button>
+      </div>
+    </div>
+
+    <!-- 12. Dropdown Menu -->
+    <div class="movable" data-slot="11">
+      <div class="menu-anchor" data-anchor>
+        <button class="lg-surface lg-pill lg-pill-trigger" type="button" data-anchor-trigger>
+          Options <svg class="icon sm"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="lg-surface lg-card-m lg-floating-panel">
+          <button class="select-opt" type="button" data-toast-msg="Duplicated">Duplicate</button>
+          <button class="select-opt" type="button" data-toast-msg="Link copied">Copy Link</button>
+          <button class="select-opt" type="button" data-toast-msg="Deleted" style="color:#ff8585">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. Popover -->
+    <div class="movable" data-slot="12">
+      <div class="menu-anchor" data-anchor>
+        <button class="lg-surface lg-pill lg-pill-trigger" type="button" data-anchor-trigger>
+          <svg class="icon sm"><use href="#i-bell"/></svg> Remind me
+        </button>
+        <div class="lg-surface lg-card-m lg-floating-panel" style="min-width:210px;padding:12px">
+          <strong style="font-size:13px">Set Reminder</strong>
+          <span style="font-size:11.5px;opacity:0.86;margin:3px 0 8px">Tomorrow at 9:00 AM</span>
+          <button class="select-opt" type="button" style="background:rgba(255,255,255,0.2);justify-content:center" data-toast-msg="Reminder set">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Search with Budding Droplet -->
+    <div class="movable" data-slot="13">
+      <div class="search-droplets-wrap" id="searchBudWrap">
+        <div class="lg-surface lg-bar lg-search-bar">
+          <svg class="icon sm"><use href="#i-search"/></svg>
+          <input type="text" id="searchBudInput" placeholder="Search" aria-label="Search" data-no-drag />
+        </div>
+        <button class="lg-surface lg-circle lg-bud-droplet hidden-drop" id="searchSparkDrop" type="button" title="AI Filter">
+          <svg class="icon sm"><use href="#i-sparkle"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 15. Input with Droplet Clear Button -->
+    <div class="movable" data-slot="14">
+      <div class="lg-surface lg-bar lg-input-box">
+        <input type="email" id="emailInput" placeholder="Email" aria-label="Email" data-no-drag />
+        <button class="input-clear-drop" id="emailClearBtn" type="button" aria-label="Clear email">
+          <svg class="icon sm" style="width:12px;height:12px"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 16. Accordion -->
+    <div class="movable" data-slot="15">
+      <div class="lg-surface lg-card-m lg-acc-item" id="accordionItem">
+        <div class="acc-head">
+          <span>Squircle SDF Refraction</span>
+          <svg class="icon sm"><use href="#i-chevron-down"/></svg>
+        </div>
+        <div class="acc-body">
+          Bends RGB Snell rays through a C²-smooth curved bevel with Fresnel rim reflection.
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Toast Trigger -->
+    <div class="movable" data-slot="16">
+      <button class="lg-surface lg-pill lg-pill-trigger" type="button" data-toast-msg="Liquid Glass Toast">Toast</button>
+    </div>
+
+  </main>
+
+  <!-- FLOATING TOAST -->
+  <div class="toast-float" id="toastFloat" role="status" aria-live="polite">
+    <div class="lg-surface lg-pill lg-toast-pill">
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
   <script>
-    /**
-     * Generates exact Squircle Signed Distance Field (SDF) optical maps:
-     * - R, G channels: Converging Snell's Law ray deflection (-nx, -ny) so
-     *   curved convex glass magnifies interior & compresses the horizon at the rim.
-     * - Alpha channel: Physical 3D surface height h(t) fed directly into SVG
-     *   <feSpecularLighting> so specular highlights emerge purely from surface normals.
-     */
-    function buildSquircleRefractionMap(w, h, cornerRadius, bezelWidth, ior = 1.52, domeMode = false) {
-      const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return "";
+    (function () {
+      "use strict";
 
-      const img = ctx.createImageData(w, h);
-      const { data } = img;
-      const hw = w * 0.5;
-      const hh = h * 0.5;
-      const r = Math.min(cornerRadius, hw - 1, hh - 1);
-      const bx = hw - r;
-      const by = hh - r;
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const px = x + 0.5 - hw;
-          const py = y + 0.5 - hh;
+      function triggerJelly(el) {
+        if (!el) return;
+        el.classList.remove("jelly-pop");
+        void el.offsetWidth;
+        el.classList.add("jelly-pop");
+      }
 
-          const qx = Math.abs(px) - bx;
-          const qy = Math.abs(py) - by;
-          const ox = Math.max(qx, 0);
-          const oy = Math.max(qy, 0);
-          const outsideDist = Math.hypot(ox, oy);
-          const sdf = outsideDist + Math.min(Math.max(qx, qy), 0) - r;
+      /* ====================================================================
+         1. SQUIRCLE SIGNED-DISTANCE OPTICAL DISPLACEMENT MAPS
+         ==================================================================== */
+      function buildSquircleRefractionMap(w, h, cornerRadius, bezelWidth, ior = 1.50, domeMode = false) {
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return "";
 
-          let dispX = 0;
-          let dispY = 0;
-          let heightNorm = 0;
-          let fresnelRim = 0;
+        const img = ctx.createImageData(w, h);
+        const { data } = img;
+        const hw = w * 0.5;
+        const hh = h * 0.5;
+        const r = Math.min(cornerRadius, hw - 1, hh - 1);
+        const bx = hw - r;
+        const by = hh - r;
 
-          if (sdf < 0) {
-            let nx = 0;
-            let ny = 0;
-            if (outsideDist > 1e-4) {
-              nx = (Math.sign(px) * ox) / outsideDist;
-              ny = (Math.sign(py) * oy) / outsideDist;
-            } else if (qx > qy) {
-              nx = Math.sign(px);
-            } else {
-              ny = Math.sign(py);
-            }
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const px = x + 0.5 - hw;
+            const py = y + 0.5 - hh;
 
-            if (domeMode) {
-              // Convex spherical water droplet: h(r) = sqrt(1 - r^2)
-              const radial = Math.min(1, Math.hypot(px / hw, py / hh));
-              heightNorm = Math.sqrt(Math.max(0, 1 - radial * radial));
-              const slope = radial / Math.sqrt(Math.max(0.12, 1 - 0.88 * radial * radial));
-              const theta1 = Math.atan(slope * 0.95);
-              const sinTheta2 = Math.sin(theta1) / ior;
-              const theta2 = Math.asin(Math.min(0.99, sinTheta2));
-              const deflection = Math.tan(theta1 - theta2) * 1.55;
-              // Negative sign: converging lens pulls background rays inward (magnifies!)
-              dispX = -nx * deflection;
-              dispY = -ny * deflection;
-              // Schlick Fresnel grazing reflectance curve for real environment reflection
-              const cosTheta = Math.cos(theta1);
-              fresnelRim = Math.pow(Math.max(0, 1 - cosTheta), 2.8);
-            } else {
-              // Apple C^2-smooth Squircle Bevel: h(t) = (1 - (1 - t)^4)^(1/4)
-              const distFromEdge = -sdf;
-              if (distFromEdge < bezelWidth) {
-                const t = distFromEdge / bezelWidth;
-                const u = 1 - t;
-                heightNorm = Math.pow(Math.max(1e-4, 1 - Math.pow(u, 4)), 0.25);
-                const dhdt = Math.pow(u, 3) / Math.pow(heightNorm, 3);
-                const theta1 = Math.atan(Math.min(3.6, dhdt * 0.62));
+            const qx = Math.abs(px) - bx;
+            const qy = Math.abs(py) - by;
+            const ox = Math.max(qx, 0);
+            const oy = Math.max(qy, 0);
+            const outsideDist = Math.hypot(ox, oy);
+            const sdf = outsideDist + Math.min(Math.max(qx, qy), 0) - r;
+
+            let dispX = 0;
+            let dispY = 0;
+            let heightNorm = 0;
+            let fresnelRim = 0;
+
+            if (sdf < 0) {
+              let nx = 0;
+              let ny = 0;
+              if (outsideDist > 1e-4) {
+                nx = (Math.sign(px) * ox) / outsideDist;
+                ny = (Math.sign(py) * oy) / outsideDist;
+              } else if (qx > qy) {
+                nx = Math.sign(px);
+              } else {
+                ny = Math.sign(py);
+              }
+
+              if (domeMode) {
+                const radial = Math.min(1, Math.hypot(px / hw, py / hh));
+                heightNorm = Math.sqrt(Math.max(0, 1 - radial * radial));
+                const slope = radial / Math.sqrt(Math.max(0.12, 1 - 0.88 * radial * radial));
+                const theta1 = Math.atan(slope * 0.92);
                 const sinTheta2 = Math.sin(theta1) / ior;
                 const theta2 = Math.asin(Math.min(0.99, sinTheta2));
-                const deflection = Math.tan(theta1 - theta2) * 1.48;
+                const deflection = Math.tan(theta1 - theta2) * 1.5;
                 dispX = -nx * deflection;
                 dispY = -ny * deflection;
                 const cosTheta = Math.cos(theta1);
-                fresnelRim = Math.pow(Math.max(0, 1 - cosTheta), 2.6);
+                fresnelRim = Math.pow(Math.max(0, 1 - cosTheta), 2.8);
               } else {
-                heightNorm = 1.0;
-                fresnelRim = 0;
+                const distFromEdge = -sdf;
+                if (distFromEdge < bezelWidth) {
+                  const t = distFromEdge / bezelWidth;
+                  const u = 1 - t;
+                  heightNorm = Math.pow(Math.max(1e-4, 1 - Math.pow(u, 4)), 0.25);
+                  const dhdt = Math.pow(u, 3) / Math.pow(heightNorm, 3);
+                  const theta1 = Math.atan(Math.min(3.6, dhdt * 0.6));
+                  const sinTheta2 = Math.sin(theta1) / ior;
+                  const theta2 = Math.asin(Math.min(0.99, sinTheta2));
+                  const deflection = Math.tan(theta1 - theta2) * 1.45;
+                  dispX = -nx * deflection;
+                  dispY = -ny * deflection;
+                  const cosTheta = Math.cos(theta1);
+                  fresnelRim = Math.pow(Math.max(0, 1 - cosTheta), 2.6);
+                } else {
+                  heightNorm = 1.0;
+                  fresnelRim = 0;
+                }
               }
             }
-          }
 
-          const idx = (y * w + x) * 4;
-          data[idx] = Math.max(0, Math.min(255, Math.round(128 + dispX * 127)));
-          data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dispY * 127)));
-          data[idx + 2] = Math.max(0, Math.min(255, Math.round(fresnelRim * 255)));
-          data[idx + 3] = Math.max(0, Math.min(255, Math.round(heightNorm * 255)));
-        }
-      }
-
-      ctx.putImageData(img, 0, 0);
-      return canvas.toDataURL("image/png");
-    }
-
-    // Hydrate precision SDF maps for cards, pills, and circular lenses
-    let currentIOR = 1.50;
-    function hydrateOpticalMaps(ior = 1.50) {
-      currentIOR = ior;
-      const circleUrl = buildSquircleRefractionMap(140, 140, 70, 70, ior, true);
-      document.getElementById("map-card")?.setAttribute("href", buildSquircleRefractionMap(360, 160, 28, 26, ior, false));
-      document.getElementById("map-pill")?.setAttribute("href", buildSquircleRefractionMap(220, 64, 32, 18, ior, false));
-      document.getElementById("map-circle")?.setAttribute("href", circleUrl);
-      document.getElementById("map-lens-free")?.setAttribute("href", circleUrl);
-    }
-    hydrateOpticalMaps(1.50);
-
-    function triggerJelly(el) {
-      if (!el) return;
-      el.classList.remove("jelly-pop");
-      void el.offsetWidth;
-      el.classList.add("jelly-pop");
-    }
-
-    // ========================================================================
-    // 2. FREE-FLOATING DRAGGABLE LENS (60FPS HOOKE SPRING-MASS-DAMPER + SQUASH)
-    // ========================================================================
-    const solarLens = document.getElementById("solarLens");
-    if (solarLens) {
-      let draggingLens = false;
-      let grabOffsetX = 0, grabOffsetY = 0;
-      let posX = 0, posY = 0;
-      let targetX = 0, targetY = 0;
-      let velX = 0, velY = 0;
-
-      // Volume-preserving spring deformation state (sx * sy = 1)
-      let stretch = 0;
-      let stretchVel = 0;
-      let motionAngle = 0;
-      let lastRippleTime = 0;
-
-      solarLens.addEventListener("pointerdown", (e) => {
-        draggingLens = true;
-        grabOffsetX = e.clientX - targetX;
-        grabOffsetY = e.clientY - targetY;
-        stretchVel += 4.2; // Tactile contact squish impulse
-        solarLens.setPointerCapture(e.pointerId);
-      });
-
-      solarLens.addEventListener("pointermove", (e) => {
-        if (!draggingLens) return;
-        targetX = e.clientX - grabOffsetX;
-        targetY = e.clientY - grabOffsetY;
-      });
-
-      const endLensDrag = () => {
-        if (!draggingLens) return;
-        draggingLens = false;
-        stretchVel -= 3.5; // Release elastic snap-back
-      };
-
-      solarLens.addEventListener("pointerup", endLensDrag);
-      solarLens.addEventListener("pointercancel", endLensDrag);
-
-      function stepLensPhysics() {
-        const dt = 1 / 60;
-        if (draggingLens) {
-          const prevX = posX;
-          const prevY = posY;
-          posX += (targetX - posX) * 0.42;
-          posY += (targetY - posY) * 0.42;
-          velX = (posX - prevX) / dt;
-          velY = (posY - prevY) / dt;
-        } else {
-          // Inertial momentum + gentle viscous air damping + viewport boundary bounce
-          posX += velX * dt;
-          posY += velY * dt;
-          velX *= 0.91;
-          velY *= 0.91;
-          targetX = posX;
-          targetY = posY;
-
-          const maxX = window.innerWidth * 0.5 - 70;
-          const maxY = window.innerHeight * 0.5 - 70;
-          if (posX < -maxX) { posX = -maxX; velX = Math.abs(velX) * 0.72; stretchVel += 5.5; }
-          if (posX > maxX)  { posX = maxX;  velX = -Math.abs(velX) * 0.72; stretchVel += 5.5; }
-          if (posY < -maxY) { posY = -maxY; velY = Math.abs(velY) * 0.72; stretchVel += 5.5; }
-          if (posY > maxY)  { posY = maxY;  velY = -Math.abs(velY) * 0.72; stretchVel += 5.5; }
-        }
-
-        const speed = Math.hypot(velX, velY);
-        if (speed > 18) {
-          motionAngle = Math.atan2(velY, velX);
-        }
-
-        // Hooke's Law harmonic oscillator for gelatinous volume-preserving deformation
-        const targetStretch = Math.min(0.24, speed * 0.00014);
-        const springK = 220;
-        const dampingC = 11.5;
-        const accel = springK * (targetStretch - stretch) - dampingC * stretchVel;
-        stretchVel += accel * dt;
-        stretch += stretchVel * dt;
-
-        const sx = Math.max(0.76, Math.min(1.32, 1 + stretch));
-        const sy = 1 / sx; // Exact 2D area conservation
-        const deg = (motionAngle * 180) / Math.PI;
-
-        solarLens.style.transform =
-          `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotate(${deg.toFixed(1)}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)}) rotate(${(-deg).toFixed(1)}deg)`;
-
-        if (speed > 12 || Math.abs(stretchVel) > 0.05) {
-          const rect = solarLens.getBoundingClientRect();
-          const cx = rect.left + rect.width * 0.5;
-          const cy = rect.top + rect.height * 0.5;
-          updateFreeLensOptics(cx, cy);
-          updateAdaptiveContrast();
-
-          // Capillary proximity ripple when gliding across glass cards
-          const now = performance.now();
-          if (speed > 260 && now - lastRippleTime > 380) {
-            document.querySelectorAll(".glass-section").forEach((sec) => {
-              const sr = sec.getBoundingClientRect();
-              if (cx > sr.left && cx < sr.right && cy > sr.top && cy < sr.bottom) {
-                triggerJelly(sec);
-                lastRippleTime = now;
-              }
-            });
+            const idx = (y * w + x) * 4;
+            data[idx] = Math.max(0, Math.min(255, Math.round(128 + dispX * 127)));
+            data[idx + 1] = Math.max(0, Math.min(255, Math.round(128 + dispY * 127)));
+            data[idx + 2] = Math.max(0, Math.min(255, Math.round(fresnelRim * 255)));
+            data[idx + 3] = Math.max(0, Math.min(255, Math.round(heightNorm * 255)));
           }
         }
 
-        requestAnimationFrame(stepLensPhysics);
+        ctx.putImageData(img, 0, 0);
+        return canvas.toDataURL("image/png");
       }
-      requestAnimationFrame(stepLensPhysics);
-    }
 
-    // ========================================================================
-    // 3. MERGE (GlassActionButton), TRAVEL (GlassTabs), FLIP, SLIDE & DRAG
-    // ========================================================================
-    const actionMergeBtn = document.getElementById("actionMergeBtn");
-    const mergeLabel = document.getElementById("mergeLabel");
-    if (actionMergeBtn && mergeLabel) {
-      let deploying = false;
-      actionMergeBtn.addEventListener("click", () => {
-        if (deploying) return;
-        deploying = true;
-        actionMergeBtn.classList.add("merged");
-        mergeLabel.textContent = "Deploying…";
-        triggerJelly(actionMergeBtn);
+      $("#map-pill")?.setAttribute("href", buildSquircleRefractionMap(180, 56, 28, 17, 1.50, false));
+      $("#map-bar")?.setAttribute("href", buildSquircleRefractionMap(420, 52, 26, 17, 1.50, false));
+      $("#map-circle")?.setAttribute("href", buildSquircleRefractionMap(120, 120, 60, 60, 1.50, true));
+      $("#map-card")?.setAttribute("href", buildSquircleRefractionMap(300, 180, 26, 22, 1.50, false));
 
-        setTimeout(() => {
-          mergeLabel.textContent = "Deployed ✓";
-          triggerJelly(actionMergeBtn);
-        }, 1250);
+      /* ====================================================================
+         2. BACKGROUND GALLERY & ARROWS (loaded from bg_links.txt)
+         ==================================================================== */
+      let PHOTOS = [];
+      let bgIdx = 0;
+      let activeLayerA = true;
+      const layerA = $("#bgLayerA");
+      const layerB = $("#bgLayerB");
+      const bgCounter = $("#bgCounter");
 
-        setTimeout(() => {
-          actionMergeBtn.classList.remove("merged");
-          mergeLabel.textContent = "Deploy";
-          deploying = false;
-        }, 2800);
-      });
-    }
-
-    const travelLens = document.getElementById("travelLens");
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.i || 0);
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        if (travelLens) {
-          travelLens.classList.remove("stretching");
-          void travelLens.offsetWidth;
-          travelLens.classList.add("stretching");
-          travelLens.style.transform = `translateX(${idx * 78}px)`;
-        }
-      });
-    });
-
-    const glassSwitch = document.getElementById("glassSwitch");
-    glassSwitch?.addEventListener("click", () => {
-      const isOn = glassSwitch.classList.toggle("on");
-      glassSwitch.setAttribute("aria-checked", String(isOn));
-    });
-
-    const sliderTrack = document.getElementById("sliderTrack");
-    const sliderFill = document.getElementById("sliderFill");
-    const sliderThumb = document.getElementById("sliderThumb");
-    const sliderVal = document.getElementById("sliderVal");
-    if (sliderTrack) {
-      let sliding = false;
-      const updateSlider = (clientX) => {
-        const rect = sliderTrack.getBoundingClientRect();
-        const pct = Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / rect.width) * 100)));
-        if (sliderFill) sliderFill.style.width = `${pct}%`;
-        if (sliderThumb) sliderThumb.style.left = `${pct}%`;
-        if (sliderVal) sliderVal.textContent = `${pct}%`;
-      };
-      sliderTrack.addEventListener("pointerdown", (e) => {
-        sliding = true;
-        sliderTrack.classList.add("dragging");
-        sliderTrack.setPointerCapture(e.pointerId);
-        updateSlider(e.clientX);
-      });
-      sliderTrack.addEventListener("pointermove", (e) => {
-        if (sliding) updateSlider(e.clientX);
-      });
-      const endSlide = () => {
-        sliding = false;
-        sliderTrack.classList.remove("dragging");
-      };
-      sliderTrack.addEventListener("pointerup", endSlide);
-      sliderTrack.addEventListener("pointercancel", endSlide);
-    }
-
-    const confirmTrack = document.getElementById("confirmTrack");
-    const confirmThumb = document.getElementById("confirmThumb");
-    const confirmLabel = document.getElementById("confirmLabel");
-    if (confirmTrack && confirmThumb && confirmLabel) {
-      let draggingConfirm = false;
-      let startX = 0;
-      let currentOffset = 0;
-      let confirmed = false;
-
-      confirmThumb.addEventListener("pointerdown", (e) => {
-        if (confirmed) return;
-        draggingConfirm = true;
-        startX = e.clientX - currentOffset;
-        confirmThumb.classList.add("dragging");
-        confirmThumb.setPointerCapture(e.pointerId);
-      });
-
-      confirmThumb.addEventListener("pointermove", (e) => {
-        if (!draggingConfirm) return;
-        const maxTravel = confirmTrack.clientWidth - confirmThumb.offsetWidth - 10;
-        currentOffset = Math.max(0, Math.min(maxTravel, e.clientX - startX));
-        confirmThumb.style.transform = `translateX(${currentOffset}px)`;
-        confirmLabel.style.opacity = String(Math.max(0.15, 1 - currentOffset / (maxTravel * 0.7)));
-      });
-
-      const endConfirm = () => {
-        if (!draggingConfirm) return;
-        draggingConfirm = false;
-        confirmThumb.classList.remove("dragging");
-        const maxTravel = confirmTrack.clientWidth - confirmThumb.offsetWidth - 10;
-        if (currentOffset >= maxTravel * 0.85) {
-          confirmed = true;
-          currentOffset = maxTravel;
-          confirmThumb.style.transform = `translateX(${maxTravel}px)`;
-          confirmLabel.textContent = "Confirmed ✓";
-          confirmLabel.style.opacity = "1";
-          triggerJelly(confirmTrack);
-          setTimeout(() => {
-            confirmed = false;
-            currentOffset = 0;
-            confirmThumb.style.transform = "translateX(0px)";
-            confirmLabel.textContent = "Slide to confirm";
-          }, 2000);
+      function showPhoto(idx) {
+        if (!PHOTOS.length) return;
+        bgIdx = (idx + PHOTOS.length) % PHOTOS.length;
+        const url = `url("${PHOTOS[bgIdx]}")`;
+        if (activeLayerA) {
+          layerB.style.backgroundImage = url;
+          layerB.style.opacity = "1";
+          layerA.style.opacity = "0";
         } else {
-          currentOffset = 0;
-          confirmThumb.style.transform = "translateX(0px)";
-          confirmLabel.style.opacity = "1";
+          layerA.style.backgroundImage = url;
+          layerA.style.opacity = "1";
+          layerB.style.opacity = "0";
         }
-      };
-
-      confirmThumb.addEventListener("pointerup", endConfirm);
-      confirmThumb.addEventListener("pointercancel", endConfirm);
-    }
-
-    // ========================================================================
-    // 4. PIXEL-LEVEL WCAG LUMINANCE SAMPLING & DIRECTIONAL SUN SPECULAR
-    // ========================================================================
-    const modes = [
-      { cls: "mode-photo", label: "Backdrop: Ocean Sunset", sunX: 0.50, sunY: 0.46, elevation: 18 },
-      { cls: "mode-solar", label: "Backdrop: Solar Corona", sunX: 0.50, sunY: 0.42, elevation: 22 },
-      { cls: "mode-wallpaper", label: "Backdrop: Grid Mesh", sunX: 0.84, sunY: 0.25, elevation: 26 }
-    ];
-    let modeIdx = 0;
-
-    const lumCanvas = document.createElement("canvas");
-    lumCanvas.width = 160;
-    lumCanvas.height = 90;
-    const lumCtx = lumCanvas.getContext("2d", { willReadFrequently: true });
-    let lumData = null;
-
-    const bgPhotoImg = new Image();
-    bgPhotoImg.crossOrigin = "anonymous";
-    bgPhotoImg.src = "https://images.unsplash.com/photo-1414609245224-afa02bfb3fda?q=80&w=989&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
-    bgPhotoImg.onload = () => {
-      rebuildLuminanceBuffer();
-      syncEnvironmentalLight();
-    };
-
-    function rebuildLuminanceBuffer() {
-      if (!lumCtx) return;
-      const w = lumCanvas.width;
-      const h = lumCanvas.height;
-      const m = modes[modeIdx];
-
-      if (m.cls === "mode-photo" && bgPhotoImg.complete && bgPhotoImg.naturalWidth > 0) {
-        const vw = window.innerWidth || 1;
-        const vh = window.innerHeight || 1;
-        const imgRatio = bgPhotoImg.naturalWidth / bgPhotoImg.naturalHeight;
-        const viewRatio = vw / vh;
-        let sx = 0, sy = 0, sw = bgPhotoImg.naturalWidth, sh = bgPhotoImg.naturalHeight;
-        if (imgRatio > viewRatio) {
-          sw = sh * viewRatio;
-          sx = (bgPhotoImg.naturalWidth - sw) * 0.5;
-        } else {
-          sh = sw / viewRatio;
-          sy = (bgPhotoImg.naturalHeight - sh) * 0.5;
-        }
-        lumCtx.drawImage(bgPhotoImg, sx, sy, sw, sh, 0, 0, w, h);
-        // Match CSS linear-gradient darkening overlay
-        const ov = lumCtx.createLinearGradient(0, 0, 0, h);
-        ov.addColorStop(0, "rgba(10, 8, 18, 0.18)");
-        ov.addColorStop(1, "rgba(10, 8, 18, 0.36)");
-        lumCtx.fillStyle = ov;
-        lumCtx.fillRect(0, 0, w, h);
-      } else if (m.cls === "mode-solar") {
-        lumCtx.fillStyle = "#06040a";
-        lumCtx.fillRect(0, 0, w, h);
-        const cx = w * 0.5, cy = h * 0.42;
-        const g = lumCtx.createRadialGradient(cx, cy, 2, cx, cy, w * 0.34);
-        g.addColorStop(0, "#fffef4");
-        g.addColorStop(0.28, "#ffe680");
-        g.addColorStop(0.55, "#ff881c");
-        g.addColorStop(1, "rgba(11, 6, 16, 0)");
-        lumCtx.fillStyle = g;
-        lumCtx.fillRect(0, 0, w, h);
-      } else {
-        lumCtx.fillStyle = "#0b1021";
-        lumCtx.fillRect(0, 0, w, h);
+        activeLayerA = !activeLayerA;
+        if (bgCounter) bgCounter.textContent = `${bgIdx + 1} / ${PHOTOS.length}`;
       }
 
-      try {
-        lumData = lumCtx.getImageData(0, 0, w, h).data;
-      } catch {
-        lumData = null;
-      }
-    }
-
-    function sampleRectLuminance(rect) {
-      if (!lumData) return 0.15;
-      const vw = window.innerWidth || 1;
-      const vh = window.innerHeight || 1;
-      const w = lumCanvas.width;
-      const h = lumCanvas.height;
-
-      const x0 = Math.max(0, Math.min(w - 1, Math.floor((rect.left / vw) * w)));
-      const y0 = Math.max(0, Math.min(h - 1, Math.floor((rect.top / vh) * h)));
-      const x1 = Math.max(x0 + 1, Math.min(w, Math.ceil((rect.right / vw) * w)));
-      const y1 = Math.max(y0 + 1, Math.min(h, Math.ceil((rect.bottom / vh) * h)));
-
-      let sum = 0;
-      let count = 0;
-      for (let y = y0; y < y1; y++) {
-        for (let x = x0; x < x1; x++) {
-          const i = (y * w + x) * 4;
-          const r = lumData[i] / 255;
-          const g = lumData[i + 1] / 255;
-          const b = lumData[i + 2] / 255;
-          sum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
-          count++;
+      async function loadPhotos() {
+        try {
+          const res = await fetch("bg_links.txt", { signal: AbortSignal.timeout(10000) });
+          if (!res.ok) throw new Error(`HTTP ${res.status} loading bg_links.txt`);
+          const text = await res.text();
+          PHOTOS = text
+            .split(/\r?\n/)
+            .map((line) => line.trim())
+            .filter((line) => line && !line.startsWith("#"));
+          if (!PHOTOS.length) return;
+          PHOTOS.forEach((url) => { const im = new Image(); im.src = url; });
+          bgIdx = 0;
+          activeLayerA = true;
+          layerA.style.backgroundImage = `url("${PHOTOS[0]}")`;
+          layerA.style.opacity = "1";
+          layerB.style.opacity = "0";
+          if (bgCounter) bgCounter.textContent = `1 / ${PHOTOS.length}`;
+        } catch (err) {
+          console.error("Failed to load bg_links.txt:", err);
+          if (bgCounter) bgCounter.textContent = "0 / 0";
         }
       }
-      return count > 0 ? sum / count : 0.15;
-    }
 
-    function updateFreeLensOptics(cx, cy) {
-      const m = modes[modeIdx];
-      const lightX = window.innerWidth * m.sunX;
-      const lightY = window.innerHeight * m.sunY;
-      const angleDeg = (Math.atan2(lightY - cy, lightX - cx) * 180) / Math.PI;
-      const freeLight = document.getElementById("freeLensLight");
-      if (freeLight) {
-        freeLight.setAttribute("azimuth", angleDeg.toFixed(1));
-        freeLight.setAttribute("elevation", String(m.elevation));
-      }
-    }
+      loadPhotos();
 
-    function updateAdaptiveContrast() {
-      document.querySelectorAll(".pure-glass").forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        const lum = sampleRectLuminance(rect);
-        const isDark = el.classList.contains("adaptive-dark");
-        // Hysteresis prevents flickering near the luminance boundary
-        if (!isDark && lum > 0.62) {
-          el.classList.add("adaptive-dark");
-        } else if (isDark && lum < 0.50) {
-          el.classList.remove("adaptive-dark");
-        }
+      $("#bgPrevBtn")?.addEventListener("click", (e) => {
+        showPhoto(bgIdx - 1);
+        triggerJelly(e.currentTarget);
       });
-    }
-
-    function sampleEnvironmentLightColor() {
-      const m = modes[modeIdx];
-      if (!lumData) {
-        if (m.cls === "mode-solar") return "#ffe08a";
-        if (m.cls === "mode-wallpaper") return "#bae6fd";
-        return "#ffd9b3";
-      }
-      const w = lumCanvas.width;
-      const h = lumCanvas.height;
-      // Sample brightest top-10% pixels from the active scene to extract true environmental light tint
-      let rSum = 0, gSum = 0, bSum = 0, count = 0;
-      for (let i = 0; i < lumData.length; i += 16) {
-        const r = lumData[i];
-        const g = lumData[i + 1];
-        const b = lumData[i + 2];
-        const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        if (lum > 145) {
-          rSum += r;
-          gSum += g;
-          bSum += b;
-          count++;
-        }
-      }
-      if (count === 0) return "#f8fafc";
-      // Blend 65% sampled scene light + 35% neutral white so specular highlights stay luminous
-      const r = Math.min(255, Math.round((rSum / count) * 0.65 + 255 * 0.35));
-      const g = Math.min(255, Math.round((gSum / count) * 0.65 + 255 * 0.35));
-      const b = Math.min(255, Math.round((bSum / count) * 0.65 + 255 * 0.35));
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    function syncEnvironmentalLight() {
-      const m = modes[modeIdx];
-      const lightX = window.innerWidth * m.sunX;
-      const lightY = window.innerHeight * m.sunY;
-      const scrollTilt = Math.max(-8, Math.min(10, window.scrollY * 0.025));
-      const targetX = window.innerWidth * 0.5;
-      const targetY = window.innerHeight * 0.45;
-      const angleDeg = (Math.atan2(lightY - targetY, lightX - targetX) * 180) / Math.PI;
-      const envColor = sampleEnvironmentLightColor();
-
-      document.querySelectorAll(".env-spec").forEach((el) => {
-        el.setAttribute("lighting-color", envColor);
+      $("#bgNextBtn")?.addEventListener("click", (e) => {
+        showPhoto(bgIdx + 1);
+        triggerJelly(e.currentTarget);
       });
 
-      document.querySelectorAll(".env-light").forEach((el) => {
-        el.setAttribute("azimuth", angleDeg.toFixed(1));
-        el.setAttribute("elevation", (m.elevation + scrollTilt).toFixed(1));
+      window.addEventListener("keydown", (e) => {
+        if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+        if (e.key === "ArrowLeft") showPhoto(bgIdx - 1);
+        if (e.key === "ArrowRight") showPhoto(bgIdx + 1);
       });
 
-      const lens = document.getElementById("solarLens");
-      if (lens) {
-        const r = lens.getBoundingClientRect();
-        updateFreeLensOptics(r.left + r.width * 0.5, r.top + r.height * 0.5);
-      }
-      updateAdaptiveContrast();
-    }
-
-    rebuildLuminanceBuffer();
-    syncEnvironmentalLight();
-    window.addEventListener("scroll", syncEnvironmentalLight, { passive: true });
-    window.addEventListener("resize", () => {
-      rebuildLuminanceBuffer();
-      syncEnvironmentalLight();
-    }, { passive: true });
-
-    const backdropToggleBtn = document.getElementById("backdropToggleBtn");
-    backdropToggleBtn?.addEventListener("click", () => {
-      modeIdx = (modeIdx + 1) % modes.length;
-      document.body.className = modes[modeIdx].cls;
-      backdropToggleBtn.textContent = modes[modeIdx].label;
-      rebuildLuminanceBuffer();
-      syncEnvironmentalLight();
-      triggerJelly(backdropToggleBtn);
-    });
-
-    document.getElementById("jiggleAllBtn")?.addEventListener("click", (e) => {
-      triggerJelly(e.currentTarget);
-      document.querySelectorAll(".glass-section, .solar-inspector-lens, .dock-pill").forEach((el, i) => {
-        setTimeout(() => triggerJelly(el), i * 45);
-      });
-    });
-
-    let satinMode = false;
-    document.getElementById("clarityToggleBtn")?.addEventListener("click", (e) => {
-      satinMode = !satinMode;
-      triggerJelly(e.currentTarget);
-      document.querySelectorAll(".pure-glass").forEach((el) => {
-        el.style.background = satinMode ? "rgba(255, 255, 255, 0.08)" : "transparent";
-      });
-    });
-
-    // ========================================================================
-    // 7. STRETCH (GlassSelect + Continuous IOR Spectrum) & FLOATING BOTTOM DOCK
-    // ========================================================================
-    const selectTrigger = document.getElementById("selectTrigger");
-    const selectMenu = document.getElementById("selectMenu");
-    const selectValue = document.getElementById("selectValue");
-    const iorLiveBadge = document.getElementById("iorLiveBadge");
-    const iorSliderTrack = document.getElementById("iorSliderTrack");
-    const iorSliderFill = document.getElementById("iorSliderFill");
-    const iorSliderThumb = document.getElementById("iorSliderThumb");
-    const iorSliderVal = document.getElementById("iorSliderVal");
-
-    function applyRefractiveIndex(newIOR, labelOverride = null) {
-      const clamped = Math.max(1.0, Math.min(2.0, newIOR));
-      const pct = ((clamped - 1.0) / 1.0) * 100;
-      if (iorSliderFill) iorSliderFill.style.width = `${pct.toFixed(1)}%`;
-      if (iorSliderThumb) iorSliderThumb.style.left = `${pct.toFixed(1)}%`;
-      if (iorSliderVal) iorSliderVal.textContent = clamped.toFixed(2);
-      if (iorLiveBadge) iorLiveBadge.textContent = `n = ${clamped.toFixed(2)}`;
-      if (selectValue) {
-        if (labelOverride) {
-          selectValue.textContent = labelOverride;
-        } else if (Math.abs(clamped - 1.33) < 0.03) {
-          selectValue.textContent = "Pure Water";
-        } else if (Math.abs(clamped - 1.50) < 0.03) {
-          selectValue.textContent = "Crown Glass";
-        } else if (Math.abs(clamped - 1.77) < 0.03) {
-          selectValue.textContent = "Sapphire";
-        } else if (Math.abs(clamped - 2.00) < 0.03) {
-          selectValue.textContent = "Diamond";
-        } else {
-          selectValue.textContent = `Custom (${clamped.toFixed(2)})`;
-        }
-      }
-      hydrateOpticalMaps(clamped);
-    }
-
-    if (iorSliderTrack) {
-      let slidingIOR = false;
-      const updateIORFromPointer = (clientX) => {
-        const rect = iorSliderTrack.getBoundingClientRect();
-        const pct = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        applyRefractiveIndex(1.0 + pct * 1.0);
-      };
-      iorSliderTrack.addEventListener("pointerdown", (e) => {
-        slidingIOR = true;
-        iorSliderTrack.classList.add("dragging");
-        iorSliderTrack.setPointerCapture(e.pointerId);
-        updateIORFromPointer(e.clientX);
-      });
-      iorSliderTrack.addEventListener("pointermove", (e) => {
-        if (slidingIOR) updateIORFromPointer(e.clientX);
-      });
-      const stopIORSlide = () => {
-        slidingIOR = false;
-        iorSliderTrack.classList.remove("dragging");
-      };
-      iorSliderTrack.addEventListener("pointerup", stopIORSlide);
-      iorSliderTrack.addEventListener("pointercancel", stopIORSlide);
-    }
-
-    selectTrigger?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      selectMenu?.classList.toggle("open");
-      triggerJelly(selectTrigger);
-    });
-
-    document.querySelectorAll(".select-option").forEach((opt) => {
-      opt.addEventListener("click", () => {
-        const newIOR = parseFloat(opt.dataset.ior || "1.50");
-        applyRefractiveIndex(newIOR, opt.dataset.val || "Crown Glass");
-        selectMenu?.classList.remove("open");
-        document.querySelectorAll(".pure-glass").forEach((el, i) => {
-          setTimeout(() => triggerJelly(el), i * 25);
+      $$("[data-mat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $$("[data-mat]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.body.setAttribute("data-material", btn.dataset.mat);
         });
       });
-    });
 
-    document.addEventListener("click", () => {
-      selectMenu?.classList.remove("open");
-    });
+      /* ====================================================================
+         3. FREE-MOVABLE ANYWHERE ENGINE (ALL COMPONENTS)
+         ==================================================================== */
+      const movables = $$(".movable");
+      let topZ = 20;
 
-    const dockLens = document.getElementById("dockLens");
-    const dockTabs = document.querySelectorAll(".dock-tab");
-    dockTabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const idx = Number(tab.dataset.d || 0);
-        dockTabs.forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        if (dockLens) {
-          dockLens.style.transform = `translateX(${idx * 80}px)`;
+      function setItemPos(el, x, y) {
+        el.dataset.x = String(x);
+        el.dataset.y = String(y);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }
+
+      function layoutInitialPositions() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        if (vw <= 720) {
+          let curY = 78;
+          movables.forEach((el, i) => {
+            const w = el.offsetWidth || 160;
+            const h = el.offsetHeight || 54;
+            const col = i % 2;
+            const x = col === 0 ? 14 : Math.max(14, vw - w - 14);
+            setItemPos(el, x, curY);
+            if (col === 1 || w > vw * 0.55) {
+              curY += h + 16;
+            }
+          });
+          return;
         }
+
+        const cx = vw * 0.5;
+        const coords = [
+          [cx - 290, 84],                 // 00 Play Button
+          [cx - 85,  88],                 // 01 Action Merge Button
+          [cx + 185, 88],                 // 02 Tabs
+          [cx - 430, 92],                 // 03 Badge ("New")
+          [42,       175],                // 04 Slide to Confirm
+          [42,       255],                // 05 Weather Card
+          [238,      255],                // 06 Calendar Card
+          [42,       415],                // 07 Brightness Slider
+          [42,       525],                // 08 Switch & Checkbox
+          [vw - 245, 175],                // 09 Select
+          [vw - 385, 242],                // 10 Button Group
+          [vw - 365, 310],                // 11 Dropdown Menu
+          [vw - 220, 310],                // 12 Popover
+          [vw - 310, 380],                // 13 Search + Budding Droplet
+          [vw - 270, 446],                // 14 Email Input
+          [vw - 320, 512],                // 15 Accordion
+          [cx - 44,  vh - 76]             // 16 Toast trigger
+        ];
+
+        movables.forEach((el, idx) => {
+          const [rx, ry] = coords[idx] || [40 + idx * 20, 100 + idx * 30];
+          const maxX = Math.max(12, vw - el.offsetWidth - 12);
+          const maxY = Math.max(70, vh - el.offsetHeight - 12);
+          setItemPos(el, clamp(rx, 12, maxX), clamp(ry, 70, maxY));
+        });
+      }
+
+      movables.forEach((el) => {
+        let pointerId = null;
+        let startPointerX = 0;
+        let startPointerY = 0;
+        let startItemX = 0;
+        let startItemY = 0;
+        let hasMoved = false;
+
+        el.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("[data-no-drag]")) return;
+
+          pointerId = e.pointerId;
+          startPointerX = e.clientX;
+          startPointerY = e.clientY;
+          startItemX = parseFloat(el.dataset.x || "0");
+          startItemY = parseFloat(el.dataset.y || "0");
+          hasMoved = false;
+          topZ += 1;
+          el.style.zIndex = String(topZ);
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (e.pointerId !== pointerId) return;
+          const dx = e.clientX - startPointerX;
+          const dy = e.clientY - startPointerY;
+
+          if (!hasMoved && Math.hypot(dx, dy) > 5) {
+            hasMoved = true;
+            el.classList.add("is-dragging");
+          }
+
+          if (hasMoved) {
+            setItemPos(el, startItemX + dx, startItemY + dy);
+          }
+        });
+
+        window.addEventListener("pointerup", (e) => {
+          if (e.pointerId !== pointerId) return;
+          pointerId = null;
+          if (hasMoved) {
+            el.classList.remove("is-dragging");
+            const suppressClick = (ev) => {
+              ev.stopPropagation();
+              ev.preventDefault();
+            };
+            el.addEventListener("click", suppressClick, { capture: true, once: true });
+          }
+        });
       });
-    });
+
+      $("#resetLayoutBtn")?.addEventListener("click", (e) => {
+        layoutInitialPositions();
+        triggerJelly(e.currentTarget);
+        showToast("Positions reset");
+      });
+
+      /* ====================================================================
+         4. INTERACTIVE BEHAVIORS FOR EVERY COMPONENT
+         ==================================================================== */
+      const toastFloat = $("#toastFloat");
+      const toastText = $("#toastText");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastFloat || !toastText) return;
+        toastText.textContent = msg;
+        toastFloat.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastFloat.classList.remove("show"), 1900);
+      }
+
+      $$("[data-toast-msg]").forEach((el) => {
+        el.addEventListener("click", () => showToast(el.dataset.toastMsg));
+      });
+
+      // Play button
+      $("#playBtn")?.addEventListener("click", (e) => {
+        const span = $("span", e.currentTarget);
+        const playing = span.textContent === "Pause";
+        span.textContent = playing ? "Play" : "Pause";
+        triggerJelly(e.currentTarget);
+      });
+
+      // Action Button
+      const mergeGroup = $("#actionMergeGroup");
+      const mergeLabel = $("#actionMainLabel");
+      if (mergeGroup && mergeLabel) {
+        let state = 0;
+        mergeGroup.addEventListener("click", () => {
+          if (state === 0) {
+            state = 1;
+            mergeGroup.classList.add("merged");
+            mergeLabel.textContent = "Deploying…";
+            triggerJelly(mergeGroup);
+            setTimeout(() => {
+              mergeLabel.textContent = "Deployed ✓";
+              state = 2;
+              triggerJelly(mergeGroup);
+            }, 900);
+          } else if (state === 2) {
+            state = 0;
+            mergeGroup.classList.remove("merged");
+            mergeLabel.textContent = "Deploy to production";
+            triggerJelly(mergeGroup);
+          }
+        });
+      }
+
+      // Tabs
+      const tabsTrack = $("#tabsTrack");
+      const tabsLens = $("#tabsLens");
+      const tabBtns = $$(".tab-btn", tabsTrack);
+
+      function moveTabsLens(btn) {
+        if (!btn || !tabsTrack || !tabsLens) return;
+        const tr = tabsTrack.getBoundingClientRect();
+        const br = btn.getBoundingClientRect();
+        tabsLens.style.width = `${br.width}px`;
+        tabsLens.style.transform = `translateX(${br.left - tr.left - 4}px)`;
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          moveTabsLens(btn);
+          triggerJelly(tabsTrack);
+        });
+      });
+
+      // Slide to Confirm
+      const slideTrack = $("#slideConfirmTrack");
+      const slideThumb = $("#slideConfirmThumb");
+      const slideLabel = $("#slideConfirmLabel");
+      if (slideTrack && slideThumb && slideLabel) {
+        let dragging = false, startX = 0, offset = 0, confirmed = false;
+        const maxSlide = () => Math.max(0, slideTrack.clientWidth - slideThumb.offsetWidth - 8);
+        const setSlide = (x) => {
+          offset = clamp(x, 0, maxSlide());
+          slideThumb.style.transform = `translateX(${offset}px)`;
+          slideLabel.style.opacity = String(Math.max(0.15, 1 - offset / Math.max(1, maxSlide() * 0.7)));
+        };
+        slideThumb.addEventListener("pointerdown", (e) => {
+          if (confirmed) return;
+          dragging = true;
+          startX = e.clientX - offset;
+          slideThumb.classList.add("dragging");
+          slideThumb.setPointerCapture(e.pointerId);
+        });
+        slideThumb.addEventListener("pointermove", (e) => {
+          if (dragging) setSlide(e.clientX - startX);
+        });
+        const endSlide = () => {
+          if (!dragging) return;
+          dragging = false;
+          slideThumb.classList.remove("dragging");
+          if (offset >= maxSlide() * 0.84) {
+            confirmed = true;
+            setSlide(maxSlide());
+            slideLabel.textContent = "Confirmed ✓";
+            slideLabel.style.opacity = "1";
+            triggerJelly(slideTrack);
+            setTimeout(() => {
+              confirmed = false;
+              setSlide(0);
+              slideLabel.textContent = "Slide to stop";
+              slideLabel.style.opacity = "1";
+            }, 1800);
+          } else {
+            setSlide(0);
+            slideLabel.style.opacity = "1";
+          }
+        };
+        slideThumb.addEventListener("pointerup", endSlide);
+        slideThumb.addEventListener("pointercancel", endSlide);
+      }
+
+      // Brightness Slider
+      const bSlider = $("#brightnessSlider");
+      const bFill = $("#brightnessFill");
+      const bThumb = $("#brightnessThumb");
+      const bVal = $("#brightnessVal");
+      if (bSlider && bFill && bThumb && bVal) {
+        let dragging = false;
+        const update = (clientX) => {
+          const r = bSlider.getBoundingClientRect();
+          const pct = clamp((clientX - r.left) / r.width, 0, 1);
+          bFill.style.width = `${pct * 100}%`;
+          bThumb.style.left = `${pct * 100}%`;
+          bVal.textContent = String(Math.round(pct * 100));
+        };
+        bSlider.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          bSlider.classList.add("dragging");
+          bSlider.setPointerCapture(e.pointerId);
+          update(e.clientX);
+        });
+        bSlider.addEventListener("pointermove", (e) => { if (dragging) update(e.clientX); });
+        const end = () => {
+          dragging = false;
+          bSlider.classList.remove("dragging");
+        };
+        bSlider.addEventListener("pointerup", end);
+        bSlider.addEventListener("pointercancel", end);
+      }
+
+      // Switch & Checkbox (iOS 26 Liquid Glass: swells into clear glass while crossing/scrubbing)
+      const notifSwitch = $("#notifSwitch");
+      const notifSwitchKnob = $("#notifSwitchKnob");
+      if (notifSwitch && notifSwitchKnob) {
+        let swellTimer = null;
+        let scrubbing = false;
+        let moved = false;
+        let startX = 0;
+
+        const setSwitchState = (on) => {
+          notifSwitch.classList.toggle("on", on);
+          notifSwitch.setAttribute("aria-checked", String(on));
+          notifSwitch.classList.add("swelling");
+          clearTimeout(swellTimer);
+          swellTimer = setTimeout(() => {
+            if (!scrubbing) notifSwitch.classList.remove("swelling");
+          }, 260);
+        };
+
+        notifSwitch.addEventListener("pointerdown", (e) => {
+          scrubbing = true;
+          moved = false;
+          startX = e.clientX;
+          notifSwitch.classList.add("swelling");
+          notifSwitch.setPointerCapture(e.pointerId);
+        });
+
+        notifSwitch.addEventListener("pointermove", (e) => {
+          if (!scrubbing) return;
+          if (Math.abs(e.clientX - startX) > 4) moved = true;
+          const rect = notifSwitch.getBoundingClientRect();
+          const wantOn = e.clientX - rect.left > rect.width * 0.5;
+          if (wantOn !== notifSwitch.classList.contains("on")) {
+            notifSwitch.classList.toggle("on", wantOn);
+            notifSwitch.setAttribute("aria-checked", String(wantOn));
+          }
+        });
+
+        const endSwitch = (e) => {
+          if (!scrubbing) return;
+          scrubbing = false;
+          try { notifSwitch.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (!moved) {
+            setSwitchState(!notifSwitch.classList.contains("on"));
+          } else {
+            clearTimeout(swellTimer);
+            swellTimer = setTimeout(() => notifSwitch.classList.remove("swelling"), 160);
+          }
+          triggerJelly(notifSwitch);
+        };
+
+        notifSwitch.addEventListener("pointerup", endSwitch);
+        notifSwitch.addEventListener("pointercancel", endSwitch);
+        notifSwitch.addEventListener("keydown", (e) => {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            setSwitchState(!notifSwitch.classList.contains("on"));
+            triggerJelly(notifSwitch);
+          }
+        });
+      }
+
+      const deviceCheckbox = $("#deviceCheckbox");
+      deviceCheckbox?.addEventListener("click", () => {
+        const checked = deviceCheckbox.classList.toggle("checked");
+        deviceCheckbox.setAttribute("aria-checked", String(checked));
+        triggerJelly(deviceCheckbox);
+      });
+
+      // Select
+      const selectWrap = $("#deliverySelectWrap");
+      const selectBtn = $("#deliverySelectBtn");
+      const selectVal = $("#deliverySelectVal");
+      selectBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectWrap.classList.toggle("open");
+        triggerJelly(selectBtn);
+      });
+      $$(".select-opt", selectWrap).forEach((opt) => {
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectVal.textContent = opt.dataset.val;
+          selectWrap.classList.remove("open");
+          triggerJelly(selectBtn);
+        });
+      });
+
+      // Dropdown Menu & Popover
+      $$("[data-anchor]").forEach((anchor) => {
+        const trigger = $("[data-anchor-trigger]", anchor);
+        trigger?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasOpen = anchor.classList.contains("open");
+          $$("[data-anchor]").forEach((a) => a.classList.remove("open"));
+          if (!wasOpen) anchor.classList.add("open");
+          triggerJelly(trigger);
+        });
+      });
+
+      document.addEventListener("click", () => {
+        selectWrap?.classList.remove("open");
+        $$("[data-anchor]").forEach((a) => a.classList.remove("open"));
+      });
+
+      // Search with budding droplet
+      const searchInput = $("#searchBudInput");
+      const searchDrop = $("#searchSparkDrop");
+      searchInput?.addEventListener("focus", () => searchDrop.classList.remove("hidden-drop"));
+      searchInput?.addEventListener("blur", () => {
+        if (!searchInput.value) searchDrop.classList.add("hidden-drop");
+      });
+      searchDrop?.addEventListener("click", () => {
+        triggerJelly(searchDrop);
+        showToast("AI semantic filter active");
+      });
+
+      // Input with droplet clear button
+      const emailInput = $("#emailInput");
+      const emailClear = $("#emailClearBtn");
+      emailInput?.addEventListener("input", () => {
+        emailClear.classList.toggle("visible", emailInput.value.length > 0);
+      });
+      emailClear?.addEventListener("click", () => {
+        emailInput.value = "";
+        emailClear.classList.remove("visible");
+        emailInput.focus();
+      });
+
+      // Accordion
+      $("#accordionItem")?.addEventListener("click", (e) => {
+        e.currentTarget.classList.toggle("open");
+        triggerJelly(e.currentTarget);
+      });
+
+      // Initialize positions and lens width after layout settles
+      requestAnimationFrame(() => {
+        layoutInitialPositions();
+        moveTabsLens($(".tab-btn.active", tabsTrack));
+      });
+    })();
   </script>
 </body>
 </html>
