@@ -1,0 +1,49 @@
+# Liquid Glass — Interactive CSS & SVG Optical Refraction Canvas
+
+> An interactive Apple Liquid Glass (iOS 26) UI component playground built with pure CSS `backdrop-filter`, procedurally generated SVG `feDisplacementMap` filters, $C^2$-smooth squircle Signed Distance Fields (SDF), Snell's Law RGB chromatic dispersion, Schlick Fresnel rim highlights, and spring physics—with zero WebGL.
+
+- **Canonical URL**: https://liquidcss.varada.me/
+- **Sitemap**: https://liquidcss.varada.me/sitemap.xml
+
+## Purpose
+
+Liquid Glass demonstrates how physical optical refraction and specular rim lighting can be rendered in real time on standard HTML elements. Users can drag all 17 UI components freely across a full-bleed photographic canvas, switch glass material presets, and cycle through curated high-resolution backgrounds to inspect edge bending and chromatic dispersion.
+
+## Optical Pipeline Math
+
+1. **$C^2$-Smooth Squircle Signed Distance Field (SDF)**: Each surface geometry (pill, bar, circle, card) is evaluated using a continuous superellipse / squircle distance field so surface normals transition smoothly without curvature discontinuities at corners.
+2. **Snell's Law Refraction**: Surface normals along the curved bezel bend incoming light rays according to index of refraction ($n \approx 1.50$). The resulting horizontal and vertical pixel offsets are encoded into the Red and Green channels of an offscreen `<canvas>` bitmap and linked to SVG `<feDisplacementMap>` primitives (`#map-pill`, `#map-bar`, `#map-circle`, `#map-card`).
+3. **Chromatic Dispersion & Schlick Fresnel**: Subtle per-channel RGB displacement offsets simulate prism-like dispersion near high-curvature edges, paired with directional specular rim highlights.
+4. **Spring Physics**: Interactive controls and drag-and-drop motion use spring-damped CSS cubic-bezier curves (`--spring`, `--spring-soft`) and jelly micro-interactions.
+
+## Material Modes
+
+- **Clear** (`data-material="clear"`): High-clarity optical refraction with minimal backdrop blur.
+- **Frosted** (`data-material="frosted"`): Diffused translucent glass with increased backdrop blur.
+- **Tinted** (`data-material="tinted"`): Deeper tinted glass surface for high-contrast legibility over bright backgrounds.
+
+## 17 Movable Components
+
+1. Play Button
+2. Morphing Action Button
+3. Magnifying Lens Tabs
+4. Badge
+5. Slide to Confirm
+6. Weather Card
+7. Calendar Card
+8. Brightness Lens Slider
+9. iOS 26 Liquid Glass Switch & Checkbox
+10. Select Menu
+11. Button Group
+12. Dropdown Menu
+13. Popover
+14. Search with Budding Droplet
+15. Input with Droplet Clear
+16. Accordion
+17. Floating Toast
+
+## Controls & Browser Requirements
+
+- **Pointer**: Drag any component to reposition it over different background areas; interact with sliders, switches, menus, and accordions directly.
+- **Keyboard**: Press `ArrowLeft` / `ArrowRight` to cycle background photographs.
+- **Browser Support**: Requires a modern Chromium-based browser supporting SVG filters inside CSS `backdrop-filter`.

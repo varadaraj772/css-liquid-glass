@@ -1,0 +1,9 @@
+{
+  "name": "Liquid Glass — Interactive Canvas",
+  "short_name": "Liquid Glass",
+  "description": "Interactive Apple Liquid Glass (iOS 26) component playground built with CSS backdrop-filter, C²-smooth squircle SVG displacement maps, Snell's Law RGB dispersion, and spring physics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10"
+}

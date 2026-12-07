@@ -3,7 +3,131 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liquid Glass</title>
+  <title>Liquid Glass — Interactive CSS &amp; SVG Optical Refraction Canvas</title>
+  <meta name="description" content="Interactive Apple Liquid Glass (iOS 26) component playground built with CSS backdrop-filter, C²-smooth squircle signed-distance SVG displacement maps, Snell's Law RGB dispersion, and spring physics." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="canonical" href="https://liquidcss.varada.me/" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Liquid Glass" />
+  <meta property="og:title" content="Liquid Glass — Interactive CSS &amp; SVG Optical Refraction Canvas" />
+  <meta property="og:description" content="Interactive Apple Liquid Glass (iOS 26) component playground built with CSS backdrop-filter, C²-smooth squircle signed-distance SVG displacement maps, Snell's Law RGB dispersion, and spring physics." />
+  <meta property="og:url" content="https://liquidcss.varada.me/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1528459199957-0ff28496a7f6?q=80&w=1043&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Liquid Glass — Interactive CSS &amp; SVG Optical Refraction Canvas" />
+  <meta name="twitter:description" content="Interactive Apple Liquid Glass (iOS 26) component playground built with CSS backdrop-filter, C²-smooth squircle signed-distance SVG displacement maps, Snell's Law RGB dispersion, and spring physics." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1528459199957-0ff28496a7f6?q=80&w=1043&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" />
+
+  <!-- Structured Data (GEO & AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://liquidcss.varada.me/#webapp",
+        "name": "Liquid Glass — Interactive Canvas",
+        "url": "https://liquidcss.varada.me/",
+        "description": "Interactive Apple Liquid Glass (iOS 26) UI component playground built with CSS backdrop-filter, C²-smooth squircle signed-distance SVG displacement maps, Snell's Law RGB chromatic dispersion, and spring physics.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires a modern Chromium-based browser supporting SVG filters in CSS backdrop-filter",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://liquidcss.varada.me/#tech-article",
+        "headline": "Optical Engineering Behind Apple Liquid Glass in Pure CSS and SVG",
+        "url": "https://liquidcss.varada.me/",
+        "mainEntityOfPage": {
+          "@id": "https://liquidcss.varada.me/#webapp"
+        },
+        "description": "Technical showcase of real-time optical refraction, chromatic dispersion, and specular rim lighting in the browser without WebGL, combining CSS backdrop-filter with procedurally generated SVG feDisplacementMap filters derived from C²-smooth squircle Signed Distance Fields (SDF), Snell's Law, and Schlick Fresnel reflections.",
+        "about": [
+          { "@type": "Thing", "name": "Apple Liquid Glass (iOS 26)" },
+          { "@type": "Thing", "name": "CSS backdrop-filter" },
+          { "@type": "Thing", "name": "SVG feDisplacementMap" },
+          { "@type": "Thing", "name": "C²-smooth Squircle Signed Distance Fields (SDF)" },
+          { "@type": "Thing", "name": "Snell's Law chromatic dispersion" },
+          { "@type": "Thing", "name": "Schlick Fresnel rim reflections" }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://liquidcss.varada.me/#components",
+        "name": "17 Interactive Liquid Glass Components",
+        "numberOfItems": 17,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Play Button" },
+          { "@type": "ListItem", "position": 2, "name": "Morphing Action Button" },
+          { "@type": "ListItem", "position": 3, "name": "Magnifying Lens Tabs" },
+          { "@type": "ListItem", "position": 4, "name": "Badge" },
+          { "@type": "ListItem", "position": 5, "name": "Slide to Confirm" },
+          { "@type": "ListItem", "position": 6, "name": "Weather Card" },
+          { "@type": "ListItem", "position": 7, "name": "Calendar Card" },
+          { "@type": "ListItem", "position": 8, "name": "Brightness Lens Slider" },
+          { "@type": "ListItem", "position": 9, "name": "iOS 26 Liquid Glass Switch & Checkbox" },
+          { "@type": "ListItem", "position": 10, "name": "Select Menu" },
+          { "@type": "ListItem", "position": 11, "name": "Button Group" },
+          { "@type": "ListItem", "position": 12, "name": "Dropdown Menu" },
+          { "@type": "ListItem", "position": 13, "name": "Popover" },
+          { "@type": "ListItem", "position": 14, "name": "Search with Budding Droplet" },
+          { "@type": "ListItem", "position": 15, "name": "Input with Droplet Clear" },
+          { "@type": "ListItem", "position": 16, "name": "Accordion" },
+          { "@type": "ListItem", "position": 17, "name": "Floating Toast" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://liquidcss.varada.me/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is Apple's Liquid Glass effect built in CSS and SVG without WebGL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The effect combines CSS backdrop-filter with inline SVG filter pipelines. JavaScript procedurally generates 2D displacement maps onto an offscreen canvas using a C²-smooth squircle Signed Distance Field (SDF) and Snell's Law refraction vectors, then feeds those maps into SVG feDisplacementMap primitives with per-channel RGB dispersion and Schlick Fresnel rim highlights."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does squircle signed-distance refraction work on buttons, sliders, and switches?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each component geometry is modeled as a C²-continuous squircle Signed Distance Field. Along the curved bezel, the SDF gradient defines the surface normal; Snell's Law bends incoming light rays by index of refraction (n ≈ 1.50), encoding horizontal and vertical pixel offsets into Red and Green channels of an SVG feDisplacementMap tailored to pills, bars, circles, and cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you move and inspect every Liquid Glass component over different backgrounds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All 17 interactive components on the canvas are freely draggable via pointer events so you can position them over high-contrast edges, gradients, and textures. You can also cycle through 7 curated high-resolution background photographs using the top-right arrow controls or the Left and Right Arrow keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What material presets are supported in the Liquid Glass interactive canvas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The top-left material switcher supports three presets: Clear (high-clarity optical refraction with minimal blur), Frosted (diffused translucent glass with stronger backdrop blur), and Tinted (richer dark glass tinting for high-key backgrounds)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -884,6 +1008,16 @@
     }
     .jelly-pop { animation: jelly 0.48s var(--spring); }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     @media (max-width: 720px) {
       html, body {
         overflow-y: auto;
@@ -897,6 +1031,21 @@
   </style>
 </head>
 <body data-material="clear">
+  <header class="sr-only">
+    <h1>Liquid Glass — Interactive Apple Liquid Glass CSS &amp; SVG Component Playground</h1>
+    <p>
+      Explore 17 draggable, interactive iOS 26 Liquid Glass UI components built with CSS backdrop-filter,
+      C²-smooth squircle signed-distance SVG feDisplacementMap filters, Snell's Law RGB chromatic dispersion,
+      and spring physics. Drag any component across the canvas to inspect real-time refraction, switch between
+      Clear, Frosted, and Tinted material presets, or cycle backgrounds using the top-right controls or Left and
+      Right Arrow keys.
+    </p>
+  </header>
+  <noscript>
+    <p style="padding:16px;color:#fff;background:#090b10;font-family:sans-serif;">
+      Liquid Glass Interactive Canvas requires JavaScript to generate SVG squircle refraction maps, load backgrounds, and enable drag-and-drop physics.
+    </p>
+  </noscript>
   <!-- SVG ICON SPRITE -->
   <svg class="svg-sprite" aria-hidden="true">
     <defs>
@@ -1411,13 +1560,23 @@
             .map((line) => line.trim())
             .filter((line) => line && !line.startsWith("#"));
           if (!PHOTOS.length) return;
-          PHOTOS.forEach((url) => { const im = new Image(); im.src = url; });
           bgIdx = 0;
           activeLayerA = true;
           layerA.style.backgroundImage = `url("${PHOTOS[0]}")`;
           layerA.style.opacity = "1";
           layerB.style.opacity = "0";
           if (bgCounter) bgCounter.textContent = `1 / ${PHOTOS.length}`;
+          const preloadRemaining = () => {
+            PHOTOS.slice(1).forEach((url) => {
+              const im = new Image();
+              im.src = url;
+            });
+          };
+          if ("requestIdleCallback" in window) {
+            requestIdleCallback(preloadRemaining, { timeout: 2000 });
+          } else {
+            setTimeout(preloadRemaining, 1500);
+          }
         } catch (err) {
           console.error("Failed to load bg_links.txt:", err);
           if (bgCounter) bgCounter.textContent = "0 / 0";
